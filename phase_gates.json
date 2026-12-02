@@ -1,0 +1,1084 @@
+{
+ "schema": 1,
+ "phases": [
+  {
+   "id": "00",
+   "title": "Scaffolding and harness (cfdlab import)",
+   "depends_on": [],
+   "criteria": [
+    {
+     "id": "P00-C01",
+     "desc": "init.sh exits 0 on a fresh clone",
+     "test": "tests/harness/test_init.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".                                                                        [100%]\n1 passed in 39.76s"
+     }
+    },
+    {
+     "id": "P00-C02",
+     "desc": "guard_tests.py --self-test passes all detectors",
+     "test": "tests/harness/test_guard_selftest.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".....                                                                    [100%]\n5 passed in 0.20s"
+     }
+    },
+    {
+     "id": "P00-C03",
+     "desc": "jaxtyping pytest hook raises on a wrong-shape call into satobs",
+     "test": "tests/harness/test_jaxtyping_hook.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".....                                                                    [100%]\n5 passed in 1.86s"
+     }
+    },
+    {
+     "id": "P00-C04",
+     "desc": "reference() raises on UNVERIFIED, CONFLICT, missing quote, nan value, sha mismatch; shipped registry is all seed state",
+     "test": "tests/harness/test_provenance.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "...........                                                              [100%]\n11 passed in 0.39s"
+     }
+    },
+    {
+     "id": "P00-C05",
+     "desc": "protect-paths hook exits 2 for gate files, tolerances.py without approval, reference tables, goldens, data_external, harness files, in all path forms",
+     "test": "tests/harness/test_hooks.py -k protect",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n150 passed, 17 deselected in 68.76s (0:01:08)"
+     }
+    },
+    {
+     "id": "P00-C06",
+     "desc": "stop-gate hook exits 2 on a dirty tree, a red fast tier, a license-gate finding and a configured remote",
+     "test": "tests/harness/test_hooks.py -k stop",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "...............                                                          [100%]\n15 passed, 152 deselected in 7.55s"
+     }
+    },
+    {
+     "id": "P00-C07",
+     "desc": "tolerance helpers: exact orders pass, wrong orders fail, plateau exclusion, Taylor slopes, statistical SE checks, logging",
+     "test": "tests/unit/testing/test_tolerances.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "................................                                         [100%]\n32 passed in 0.75s"
+     }
+    },
+    {
+     "id": "P00-C08",
+     "desc": "gate.py init/check/verdict/mark/block/ingest refuse invalid transitions; oracle and licensed_data envs are deferred",
+     "test": "tests/harness/test_gate_script.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "................                                                         [100%]\n16 passed in 0.98s"
+     }
+    },
+    {
+     "id": "P00-C09",
+     "desc": "interfaces import; abstract classes cannot be instantiated; class hierarchy test passes",
+     "test": "tests/unit/core",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "............                                                             [100%]\n12 passed in 0.53s"
+     }
+    },
+    {
+     "id": "P00-C10",
+     "desc": "every file imported from cfdlab is recorded in docs/decisions/harness.md with source SHA and matching sha256",
+     "test": "tests/harness/test_harness_import.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".                                                                        [100%]\n1 passed in 0.02s"
+     }
+    },
+    {
+     "id": "P00-C11",
+     "desc": "docs build with -W",
+     "test": "tests/harness/test_docs_build.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".                                                                        [100%]\n1 passed in 3.32s"
+     }
+    },
+    {
+     "id": "P00-C12",
+     "desc": "license gate: no GPL-family package in the default dependency closure; self-test detects an injected AGPL package; src/satobs imports no external InSAR code; the fast tier runs without optional extras",
+     "test": "tests/harness/test_license_gate.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "..                                                                       [100%]\n2 passed in 1.77s"
+     }
+    },
+    {
+     "id": "P00-C13",
+     "desc": "no commit message carries a trailer or session link; no git remote is configured",
+     "test": "tests/harness/test_commit_messages.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "..                                                                       [100%]\n2 passed in 0.07s"
+     }
+    },
+    {
+     "id": "P00-C14",
+     "desc": "export_public.sh on a throwaway clone excludes .claude/, CLAUDE.md, data_external/ and non-gate artifacts, writes one trailer-free snapshot commit, and never pushes",
+     "test": "tests/harness/test_export_public.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".                                                                        [100%]\n1 passed in 1.37s"
+     }
+    },
+    {
+     "id": "P00-C15",
+     "desc": "every reference table has a registry sha256 and a matching last line in write_table.log; write_table.py --compare reports every differing cell",
+     "test": "tests/harness/test_tables.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "..                                                                       [100%]\n2 passed in 0.04s"
+     }
+    },
+    {
+     "id": "P00-C16",
+     "desc": "agent-independent enforcement: protect_commit.py rejects staged protected paths with the documented exceptions; check_commit_msg.py rejects trailers; AGENTS.md and GEMINI.md exist and agree with KICKOFF.md",
+     "test": "tests/harness/test_protect_commit.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": "...                                                                      [100%]\n3 passed in 0.01s"
+     }
+    },
+    {
+     "id": "P00-C17",
+     "desc": "no credential pattern (Earthdata tokens, .netrc content, API keys) exists in the tree or in git history",
+     "test": "tests/harness/test_no_credentials.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+      "tail": ".                                                                        [100%]\n1 passed in 0.15s"
+     }
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "01",
+   "title": "Geometry, conventions and the observation data model",
+   "depends_on": [
+    "00"
+   ],
+   "criteria": [
+    {
+     "id": "P01-C01",
+     "desc": "Line-of-sight vectors: unit norm, exact values on hand-solvable geometries for right- and left-looking sensors, ascending and descending",
+     "test": "tests/verification/geometry/test_los.py",
+     "reference_keys": [
+      "sentinel1_cband",
+      "nisar_lband"
+     ],
+     "env": "cpu",
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": ".................................................................        [100%]\n65 passed in 311.94s (0:05:11)"
+     }
+    },
+    {
+     "id": "P01-C02",
+     "desc": "Sign-convention conversion is an involution; pure vertical and pure east motion project to the documented signed values",
+     "test": "tests/invariants/test_generated_invariants.py -k \"los_unit_norm or los_sign_roundtrip or projection_linearity\"",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": ".........                                                                [100%]\n9 passed, 26 deselected in 179.20s (0:02:59)"
+     }
+    },
+    {
+     "id": "P01-C03",
+     "desc": "DisplacementStack and StackSpec are valid pytrees through jit, vmap and grad; masks respected; invalid static config raises",
+     "test": "tests/unit/obs",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": "........................................................................ [ 35%]\n........................................................................ [ 71%]\n..........................................................               [100%]\n202 passed in 1110.19s (0:18:30)"
+     }
+    },
+    {
+     "id": "P01-C04",
+     "desc": "Provenance, product version and dates propagate through every registered transform; mixed stacks report the mix; Provenance is never constructed outside readers and generators",
+     "test": "tests/invariants/test_generated_invariants.py -k provenance",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": ".......................                                                  [100%]\n23 passed, 12 deselected in 139.89s (0:02:19)"
+     }
+    },
+    {
+     "id": "P01-C05",
+     "desc": "Referencing: pixel differences invariant to the reference choice; referenced value and variance at the reference pixel are exactly zero",
+     "test": "tests/invariants/test_generated_invariants.py -k reference_invariance",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": "..                                                                       [100%]\n2 passed, 33 deselected in 42.13s"
+     }
+    },
+    {
+     "id": "P01-C06",
+     "desc": "Downsampling and multilooking are linear maps whose matrices match the dense definition; unit conversions only through core/units.py with constants from the registry",
+     "test": "tests/unit/obs/test_downsample.py",
+     "reference_keys": [
+      "speed_of_light",
+      "wgs84"
+     ],
+     "env": "cpu",
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": ".......................................                                  [100%]\n39 passed in 30.06s"
+     }
+    },
+    {
+     "id": "P01-C07",
+     "desc": "Grid and coordinate handling: pixel-centre registration, axis order and round trips exact on synthetic grids",
+     "test": "tests/unit/geometry/test_grid_crs.py",
+     "reference_keys": [
+      "wgs84"
+     ],
+     "env": "cpu",
+     "passes": true,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": {
+      "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+      "tail": "...............................................................          [100%]\n63 passed in 1287.54s (0:21:27)"
+     }
+    }
+   ],
+   "status": "passed"
+  },
+  {
+   "id": "02",
+   "title": "Product readers and storage",
+   "depends_on": [
+    "01"
+   ],
+   "criteria": [
+    {
+     "id": "P02-C01",
+     "desc": "OPERA DISP-S1 reader parses a hand-built fixture that follows the product specification: variables, units, fill values, sign convention, reference definition, dates; unknown product versions raise",
+     "test": "tests/unit/io/test_opera_disp.py",
+     "reference_keys": [
+      "opera_disp_s1_spec"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P02-C02",
+     "desc": "OPERA DISP-S1-STATIC reader yields line-of-sight geometry consistent with Phase 01 on a spec-conforming fixture",
+     "test": "tests/unit/io/test_opera_static.py",
+     "reference_keys": [
+      "opera_disp_s1_static_spec"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P02-C03",
+     "desc": "GNSS time-series and generic raster readers parse hand-written fixtures exactly",
+     "test": "tests/unit/io/test_gnss_raster.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P02-C04",
+     "desc": "HDF5 writer and reader round-trip every DisplacementStack field losslessly, including provenance and conventions",
+     "test": "tests/unit/io/test_hdf5.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P02-C05",
+     "desc": "Readers never open a network connection; fetch helper is isolated and refuses to run inside pytest without the network marker",
+     "test": "tests/unit/io/test_no_network.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P02-C06",
+     "desc": "Real OPERA DISP-S1 files from the data manifest load, validate against the specification and report their conventions",
+     "test": "tests/validation/io/test_opera_real.py",
+     "reference_keys": [
+      "opera_disp_s1_spec",
+      "opera_disp_s1_static_spec"
+     ],
+     "env": "licensed_data",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "Forward models and observation operators",
+   "depends_on": [
+    "01"
+   ],
+   "criteria": [
+    {
+     "id": "P03-C01",
+     "desc": "Mogi source equals the closed form to round-off; axisymmetric; decays as expected in the far field",
+     "test": "tests/verification/forward/test_mogi.py",
+     "reference_keys": [
+      "mogi1958"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P03-C02",
+     "desc": "Okada rectangular dislocation reproduces the published numerical checklist for strike-slip, dip-slip and tensile cases",
+     "test": "tests/validation/forward/test_okada_checklist.py",
+     "reference_keys": [
+      "okada1985"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P03-C03",
+     "desc": "Okada limiting cases and symmetries: far-field point-source limit, strike reversal, vertical-fault symmetry; superposition in slip",
+     "test": "tests/invariants/test_generated_invariants.py -k \"forward_symmetry or forward_superposition\"",
+     "reference_keys": [
+      "okada1985"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P03-C04",
+     "desc": "Consolidation settlement and thermal expansion equal their closed forms; rigid-body settlement and tilt exact on a footprint",
+     "test": "tests/verification/forward/test_structures.py",
+     "reference_keys": [
+      "terzaghi_consolidation",
+      "thermal_expansion_steel_concrete"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P03-C05",
+     "desc": "Observation operator (forward model, projection, referencing, downsampling) equals the composition of its parts on analytic scenes",
+     "test": "tests/verification/forward/test_observation_operator.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P03-C06",
+     "desc": "Gradients of predicted line-of-sight displacement with respect to source parameters pass Taylor and dot-product tests away from declared non-smooth points; undeclared AD modes raise",
+     "test": "tests/ad/test_forward_ad.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "Error models as covariance operators",
+   "depends_on": [
+    "01"
+   ],
+   "criteria": [
+    {
+     "id": "P04-C01",
+     "desc": "Covariance operators are symmetric positive definite; matvec, solve, logdet and dense agree; sample covariance converges within its sampling band",
+     "test": "tests/invariants/test_generated_invariants.py -k \"covariance_spd or operator_consistency\"",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C02",
+     "desc": "Turbulent-atmosphere model: empirical structure function of samples matches the model within 5 SE at 20 lags; covariance and structure-function forms are consistent",
+     "test": "tests/verification/noise/test_turbulence.py",
+     "reference_keys": [
+      "hanssen2001",
+      "emardson2003"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C03",
+     "desc": "Decorrelation phase variance matches the cited bound and the multilook statistics as a function of coherence and looks",
+     "test": "tests/verification/noise/test_decorrelation.py",
+     "reference_keys": [
+      "bamler_hartl1998",
+      "rodriguez_martin1992"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C04",
+     "desc": "Ramp and stratified nuisances: analytic marginalization equals explicit joint inversion to round-off",
+     "test": "tests/verification/noise/test_nuisance_marginal.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C05",
+     "desc": "Referencing, masking and downsampling transform the covariance exactly as the dense linear-map formula",
+     "test": "tests/invariants/test_generated_invariants.py -k covariance_transform",
+     "reference_keys": [
+      "lohman_simons2005"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C06",
+     "desc": "Hyperparameter estimation from non-deforming pixels recovers sill and range within 5 SE over 200 synthetic replicates",
+     "test": "tests/verification/noise/test_estimate.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C07",
+     "desc": "Unwrapping-error mixture: likelihood integrates to one; posterior cycle probabilities correct on a two-pixel analytic case",
+     "test": "tests/verification/noise/test_unwrap.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P04-C08",
+     "desc": "Matrix-free operators match dense ones on small problems and stay within the memory ceiling on a 10^4-pixel tile (measured)",
+     "test": "tests/perf/test_operator_scaling.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "title": "Time-series estimation",
+   "depends_on": [
+    "04"
+   ],
+   "criteria": [
+    {
+     "id": "P05-C01",
+     "desc": "Noise-free connected networks are inverted exactly; disconnected networks are reported; triplet closure of consistent data is zero",
+     "test": "tests/invariants/test_generated_invariants.py -k \"closure_zero or network_consistency\"",
+     "reference_keys": [
+      "berardino2002"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P05-C02",
+     "desc": "Generalized least squares with full covariance: estimator covariance equals the analytic formula; whitened residuals are standard normal within 5 SE",
+     "test": "tests/verification/timeseries/test_gls.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P05-C03",
+     "desc": "Velocity, seasonal and step models recovered from synthetic series; 90 percent intervals cover the truth within 5 binomial SE over 200 replicates (level a); the diagonal-covariance negative control fails",
+     "test": "tests/validation/timeseries/test_coverage.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P05-C04",
+     "desc": "GNSS tie: reference-frame alignment exact on synthetic data; uncertainty of the tie propagated",
+     "test": "tests/verification/timeseries/test_gnss_tie.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P05-C05",
+     "desc": "Agreement with an external InSAR time-series code on synthetic networks, every difference logged and explained",
+     "test": "tests/validation/timeseries/test_oracle.py",
+     "env": "oracle",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "Component decomposition and identifiability",
+   "depends_on": [
+    "05"
+   ],
+   "criteria": [
+    {
+     "id": "P06-C01",
+     "desc": "Ascending plus descending recovers east and up exactly for motion with no north component; propagated covariance equals the analytic formula",
+     "test": "tests/verification/decompose/test_components.py",
+     "reference_keys": [
+      "wright2004"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P06-C02",
+     "desc": "North-south insensitivity is reported: the north variance for the stated geometries matches the analytic value and the result flags it",
+     "test": "tests/verification/decompose/test_north.py",
+     "reference_keys": [
+      "wright2004"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P06-C03",
+     "desc": "Fisher information and resolution measures equal dense reference computations; rank deficiency is detected and reported",
+     "test": "tests/unit/decompose/test_identifiability.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "title": "Bayesian inversion with coverage tests",
+   "depends_on": [
+    "03",
+    "05"
+   ],
+   "criteria": [
+    {
+     "id": "P07-C01",
+     "desc": "Linear-Gaussian inversion: posterior mean and covariance equal the closed form to round-off; matrix-free solve equals dense",
+     "test": "tests/verification/inverse/test_linear_gaussian.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C02",
+     "desc": "Posterior variance never increases when data are added (linear-Gaussian)",
+     "test": "tests/invariants/test_generated_invariants.py -k posterior_contraction",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C03",
+     "desc": "Simulation-based calibration passes for the linear-Gaussian slip inversion: rank statistics uniform within the test's stated band",
+     "test": "tests/validation/inverse/test_sbc_linear.py",
+     "reference_keys": [
+      "talts2018_sbc"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C04",
+     "desc": "Nonlinear Mogi inversion: Laplace intervals cover the truth at 50, 90 and 99 percent within 5 binomial SE over 200 replicates (level a)",
+     "test": "tests/validation/inverse/test_mogi_coverage.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C05",
+     "desc": "Misspecification study (level b): coverage reported when the atmospheric range is wrong by a factor of two, with no tuning; the diagonal-covariance negative control under-covers",
+     "test": "tests/validation/inverse/test_misspecified.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C06",
+     "desc": "Robust likelihood: coverage maintained with 5 percent injected integer-cycle outliers where the Gaussian likelihood fails",
+     "test": "tests/validation/inverse/test_robust.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C07",
+     "desc": "Gradients and Hessian-vector products of the log posterior pass Taylor tests; undeclared AD modes raise",
+     "test": "tests/ad/test_inverse_ad.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P07-C08",
+     "desc": "Okada geometry inversion with NUTS agrees with Laplace where the posterior is near-Gaussian and reports where it is not",
+     "test": "tests/validation/inverse/test_okada_nuts.py",
+     "reference_keys": [
+      "okada1985"
+     ],
+     "env": "gpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "title": "Coherence change and damage proxies",
+   "depends_on": [
+    "04"
+   ],
+   "criteria": [
+    {
+     "id": "P08-C01",
+     "desc": "Coherence estimator bias and variance match the cited statistics as functions of true coherence and looks",
+     "test": "tests/verification/change/test_coherence_stats.py",
+     "reference_keys": [
+      "bamler_hartl1998"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P08-C02",
+     "desc": "Damage-proxy score follows the published definition on synthetic pre- and post-event stacks",
+     "test": "tests/unit/change/test_damage_proxy.py",
+     "reference_keys": [
+      "fielding2005",
+      "yun2015"
+     ],
+     "env": "cpu",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P08-C03",
+     "desc": "False-alarm rate of the change test equals its nominal level within 5 binomial SE on synthetic undamaged scenes; detection probability reported against change size",
+     "test": "tests/validation/change/test_false_alarm.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "title": "Asset-level products",
+   "depends_on": [
+    "06",
+    "07"
+   ],
+   "criteria": [
+    {
+     "id": "P09-C01",
+     "desc": "Asset extraction returns exactly the pixels inside a footprint, with the footprint covariance block",
+     "test": "tests/unit/assets/test_extract.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P09-C02",
+     "desc": "Asset velocity, differential settlement and tilt with intervals cover synthetic truths at 90 percent within 5 binomial SE (level a)",
+     "test": "tests/validation/assets/test_asset_coverage.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P09-C03",
+     "desc": "Exceedance probabilities are calibrated on synthetic assets: reliability diagram within its binomial band",
+     "test": "tests/validation/assets/test_exceedance.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P09-C04",
+     "desc": "Screening ranking reports rank uncertainty; with pure noise the ranking is reported as indistinguishable",
+     "test": "tests/validation/assets/test_screening.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P09-C05",
+     "desc": "Every product returns intervals, included error terms, provenance and calibration level; no output text implies a structure is safe",
+     "test": "tests/invariants/test_generated_invariants.py -k result_has_uncertainty",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Contracts, interop and CLI",
+   "depends_on": [
+    "08",
+    "09"
+   ],
+   "criteria": [
+    {
+     "id": "P10-C01",
+     "desc": "Versioned pydantic schemas for every contract type round-trip through JSON schema and HDF5",
+     "test": "tests/unit/contracts",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P10-C02",
+     "desc": "Older schema versions load through migrations; unknown versions raise",
+     "test": "tests/unit/contracts/test_versioning.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P10-C03",
+     "desc": "satobs CLI commands run end to end on synthetic inputs and write contract-valid outputs",
+     "test": "tests/unit/test_cli.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P10-C04",
+     "desc": "Frozen downstream fixtures for eq-hazard, school-screen, quake-triage and civic-monitor load and validate",
+     "test": "tests/regression/test_contract_fixtures.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "title": "Benchmarks, real-data validation, docs and distribution",
+   "depends_on": [
+    "10"
+   ],
+   "criteria": [
+    {
+     "id": "P11-C01",
+     "desc": "Benchmark runner writes provenance JSON with sha, lock hash, versions, seed, config hash, registry sha256, product versions and timings",
+     "test": "tests/perf/test_benchmark_harness.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P11-C02",
+     "desc": "InSAR against GNSS (level c): on human-downloaded data, line-of-sight differences at co-located stations are reported with magnitudes per station, and interval coverage is reported with its binomial band (gates.md rule 5)",
+     "test": "tests/validation/real/test_insar_vs_gnss.py",
+     "reference_keys": [
+      "opera_disp_s1_spec"
+     ],
+     "env": "licensed_data",
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P11-C03",
+     "desc": "Wheel builds; unit tier passes against the installed wheel in a clean environment",
+     "test": "tests/harness/test_wheel.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P11-C04",
+     "desc": "Book notebooks execute on CPU and docs build with -W",
+     "test": "tests/harness/test_docs_build.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    },
+    {
+     "id": "P11-C05",
+     "desc": "README gallery figures are regenerated from sat-obs output and every caption states provenance and calibration level",
+     "test": "tests/harness/test_figures.py",
+     "env": "cpu",
+     "reference_keys": [],
+     "passes": false,
+     "blocked": false,
+     "block_reason": null,
+     "evidence": null
+    }
+   ]
+  }
+ ]
+}

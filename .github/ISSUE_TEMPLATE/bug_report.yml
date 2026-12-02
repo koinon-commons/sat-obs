@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in sat-obs gives a wrong result, crashes, or does not match the docs.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. A minimal reproduction and the exact versions make a fix much faster.
+        If the problem is a numerical discrepancy, please give absolute values, not only ratios.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A short script or command.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output and logs
+      description: Traceback or pytest output.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: sat-obs version or commit
+      placeholder: 0.0.1 or a commit SHA
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Python
+      placeholder: e.g. Ubuntu 24.04, Python 3.12, uv 0.6
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I installed from the lockfile (`uv sync --locked`).
+        - label: I searched existing issues.

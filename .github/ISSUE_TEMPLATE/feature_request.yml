@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a new model, sensor, output format or API.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that sat-obs does not support today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The API or behaviour you have in mind, and the module it belongs in.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How would it be validated?
+      description: The test you would expect, with a quantity, a tolerance and a reference (analytic value, published benchmark or independent code).
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

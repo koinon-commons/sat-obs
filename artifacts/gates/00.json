@@ -1,0 +1,126 @@
+{
+ "phase": "00",
+ "sha": "e62ce071e1476797eb8b6f9cc3eddab4dd571f09",
+ "time": "2026-12-02T16:38:51.120687+00:00",
+ "results": [
+  {
+   "id": "P00-C01",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_init.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".                                                                        [100%]\n1 passed in 39.76s"
+  },
+  {
+   "id": "P00-C02",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_guard_selftest.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".....                                                                    [100%]\n5 passed in 0.20s"
+  },
+  {
+   "id": "P00-C03",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_jaxtyping_hook.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".....                                                                    [100%]\n5 passed in 1.86s"
+  },
+  {
+   "id": "P00-C04",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_provenance.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "...........                                                              [100%]\n11 passed in 0.39s"
+  },
+  {
+   "id": "P00-C05",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_hooks.py -k protect",
+   "returncode": 0,
+   "passed": true,
+   "tail": "........................................................................ [ 48%]\n........................................................................ [ 96%]\n......                                                                   [100%]\n150 passed, 17 deselected in 68.76s (0:01:08)"
+  },
+  {
+   "id": "P00-C06",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_hooks.py -k stop",
+   "returncode": 0,
+   "passed": true,
+   "tail": "...............                                                          [100%]\n15 passed, 152 deselected in 7.55s"
+  },
+  {
+   "id": "P00-C07",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/unit/testing/test_tolerances.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "................................                                         [100%]\n32 passed in 0.75s"
+  },
+  {
+   "id": "P00-C08",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_gate_script.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "................                                                         [100%]\n16 passed in 0.98s"
+  },
+  {
+   "id": "P00-C09",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/unit/core",
+   "returncode": 0,
+   "passed": true,
+   "tail": "............                                                             [100%]\n12 passed in 0.53s"
+  },
+  {
+   "id": "P00-C10",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_harness_import.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".                                                                        [100%]\n1 passed in 0.02s"
+  },
+  {
+   "id": "P00-C11",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_docs_build.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".                                                                        [100%]\n1 passed in 3.32s"
+  },
+  {
+   "id": "P00-C12",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_license_gate.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "..                                                                       [100%]\n2 passed in 1.77s"
+  },
+  {
+   "id": "P00-C13",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_commit_messages.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "..                                                                       [100%]\n2 passed in 0.07s"
+  },
+  {
+   "id": "P00-C14",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_export_public.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".                                                                        [100%]\n1 passed in 1.37s"
+  },
+  {
+   "id": "P00-C15",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_tables.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "..                                                                       [100%]\n2 passed in 0.04s"
+  },
+  {
+   "id": "P00-C16",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_protect_commit.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "...                                                                      [100%]\n3 passed in 0.01s"
+  },
+  {
+   "id": "P00-C17",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/harness/test_no_credentials.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".                                                                        [100%]\n1 passed in 0.15s"
+  }
+ ]
+}

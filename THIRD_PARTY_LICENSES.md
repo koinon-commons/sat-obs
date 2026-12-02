@@ -1,0 +1,178 @@
+# Third-party licenses (informational)
+
+- absl-py: not installed
+- accessible-pygments: BSD-3-Clause | License :: OSI Approved :: BSD License
+- affine: not installed
+- aiobotocore: not installed
+- aiohappyeyeballs: not installed
+- aiohttp: not installed
+- aioitertools: not installed
+- aiosignal: not installed
+- alabaster: License :: OSI Approved :: BSD License
+- annotated-doc: MIT
+- annotated-types: MIT | License :: OSI Approved :: MIT License
+- appnope: not installed
+- asttokens: Apache 2.0
+- attrs: MIT
+- babel: BSD-3-Clause
+- beartype: MIT | License :: OSI Approved :: MIT License
+- beautifulsoup4: MIT License | License :: OSI Approved :: MIT License
+- blackjax: not installed
+- botocore: not installed
+- bounded-pool-executor: not installed
+- certifi: MPL-2.0 | License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)
+- cffi: not installed
+- cfgv: MIT
+- cftime: not installed
+- charset-normalizer: MIT
+- click: BSD-3-Clause
+- colorama: License :: OSI Approved :: BSD License
+- comm: License :: OSI Approved :: BSD License
+- contourpy: not installed
+- coverage: Apache-2.0
+- cycler: not installed
+- debugpy: MIT | License :: OSI Approved :: MIT License
+- distlib: PSF-2.0 | License :: OSI Approved :: Python Software Foundation License
+- docutils: License :: Public Domain | License :: OSI Approved :: BSD License | License :: OSI Approved :: GNU General Public License (GPL)
+- earthaccess: not installed
+- equinox: License :: OSI Approved :: Apache Software License
+- executing: MIT | License :: OSI Approved :: MIT License
+- fastjsonschema: BSD-3-Clause | License :: OSI Approved :: BSD License
+- filelock: MIT
+- fonttools: not installed
+- frozenlist: not installed
+- fsspec: not installed
+- h5py: BSD-3-Clause
+- hypothesis: MPL-2.0
+- identify: MIT
+- idna: BSD-3-Clause
+- imagesize: MIT
+- importlib-metadata: Apache-2.0
+- importlib-resources: not installed
+- iniconfig: MIT
+- ipykernel: BSD-3-Clause
+- ipython: BSD-3-Clause
+- ipython-pygments-lexers: License :: OSI Approved :: BSD License
+- jax: Apache-2.0
+- jaxlib: Apache-2.0
+- jaxtyping: License :: OSI Approved :: MIT License
+- jedi: MIT | License :: OSI Approved :: MIT License
+- jinja2: License :: OSI Approved :: BSD License
+- jmespath: not installed
+- jsonschema: MIT
+- jsonschema-specifications: MIT
+- jupyter-cache: License :: OSI Approved :: MIT License
+- jupyter-client: License :: OSI Approved :: BSD License
+- jupyter-core: BSD-3-Clause
+- jupytext: License :: OSI Approved :: MIT License
+- kiwisolver: not installed
+- lazy-importer: Apache-2.0
+- libcst: License :: OSI Approved :: MIT License
+- lineax: License :: OSI Approved :: Apache Software License
+- markdown-it-py: License :: OSI Approved :: MIT License
+- markupsafe: BSD-3-Clause
+- matplotlib: not installed
+- matplotlib-inline: BSD-3-Clause
+- mdit-py-plugins: License :: OSI Approved :: MIT License
+- mdurl: License :: OSI Approved :: MIT License
+- ml-dtypes: Apache-2.0
+- mpmath: BSD | License :: OSI Approved :: BSD License
+- multidict: not installed
+- multimethod: not installed
+- multipledispatch: not installed
+- mutmut: BSD-3-Clause
+- myst-nb: BSD-3-Clause
+- myst-parser: License :: OSI Approved :: MIT License
+- nbclient: License :: OSI Approved :: BSD License
+- nbformat: License :: OSI Approved :: BSD License
+- nest-asyncio2: BSD | License :: OSI Approved :: BSD License
+- netcdf4: not installed
+- nodeenv: BSD | License :: OSI Approved :: BSD License
+- numpy: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+- numpyro: not installed
+- opt-einsum: MIT | License :: OSI Approved :: MIT License
+- optax: not installed
+- optimistix: License :: OSI Approved :: Apache Software License
+- packaging: Apache-2.0 OR BSD-2-Clause
+- pandas: not installed
+- parso: MIT | License :: OSI Approved :: MIT License
+- pexpect: not installed
+- pillow: not installed
+- pip-licenses: MIT
+- platformdirs: MIT
+- pluggy: MIT | License :: OSI Approved :: MIT License
+- pooch: BSD-3-Clause
+- pqdm: not installed
+- pre-commit: MIT
+- prettytable: BSD-3-Clause
+- prompt-toolkit: License :: OSI Approved :: BSD License
+- propcache: not installed
+- psutil: BSD-3-Clause
+- ptyprocess: not installed
+- pure-eval: MIT | License :: OSI Approved :: MIT License
+- pycparser: not installed
+- pydantic: MIT
+- pydantic-core: MIT
+- pydata-sphinx-theme: License :: OSI Approved :: BSD License
+- pygments: BSD-2-Clause
+- pyparsing: not installed
+- pyproj: not installed
+- pyright: MIT
+- pytest: MIT
+- pytest-cov: MIT | License :: OSI Approved :: MIT License
+- pytest-datadir: MIT | License :: OSI Approved :: MIT License
+- pytest-regressions: MIT | License :: OSI Approved :: MIT License
+- python-cmr: not installed
+- python-dateutil: Dual License | License :: OSI Approved :: BSD License | License :: OSI Approved :: Apache Software License
+- python-discovery: MIT
+- pyyaml: MIT | License :: OSI Approved :: MIT License
+- pyyaml-ft: MIT | License :: OSI Approved :: MIT License
+- pyzmq: BSD-3-Clause
+- rasterio: not installed
+- referencing: MIT
+- requests: Apache-2.0 | License :: OSI Approved :: Apache Software License
+- rich: MIT | License :: OSI Approved :: MIT License
+- roman-numerals: 0BSD OR CC0-1.0
+- rpds-py: MIT
+- ruff: MIT
+- s3fs: not installed
+- scipy: License :: OSI Approved :: BSD License
+- setproctitle: BSD-3-Clause
+- shapely: not installed
+- shellingham: ISC License | License :: OSI Approved :: ISC License (ISCL)
+- six: MIT | License :: OSI Approved :: MIT License
+- snowballstemmer: BSD-3-Clause
+- sortedcontainers: Apache 2.0 | License :: OSI Approved :: Apache Software License
+- soupsieve: MIT | License :: OSI Approved :: MIT License
+- sphinx: BSD-2-Clause
+- sphinx-book-theme: License :: OSI Approved :: BSD License
+- sphinx-copybutton: MIT License | License :: OSI Approved :: MIT License
+- sphinx-design: License :: OSI Approved :: MIT License
+- sphinxcontrib-applehelp: License :: OSI Approved :: BSD License
+- sphinxcontrib-devhelp: License :: OSI Approved :: BSD License
+- sphinxcontrib-htmlhelp: License :: OSI Approved :: BSD License
+- sphinxcontrib-jsmath: License :: OSI Approved :: BSD License
+- sphinxcontrib-qthelp: License :: OSI Approved :: BSD License
+- sphinxcontrib-serializinghtml: License :: OSI Approved :: BSD License
+- sqlalchemy: MIT
+- stack-data: MIT | License :: OSI Approved :: MIT License
+- sympy: BSD | License :: OSI Approved :: BSD License
+- tabulate: MIT
+- tenacity: not installed
+- textual: MIT | License :: OSI Approved :: MIT License
+- tinynetrc: not installed
+- tornado: Apache-2.0 | License :: OSI Approved :: Apache Software License
+- tqdm: not installed
+- traitlets: License :: OSI Approved :: BSD License
+- typer: MIT
+- typing-extensions: PSF-2.0
+- typing-inspection: MIT
+- tzdata: not installed
+- urllib3: MIT
+- virtualenv: MIT
+- wadler-lindig: License :: OSI Approved :: Apache Software License
+- wcwidth: License :: OSI Approved :: MIT License
+- wrapt: not installed
+- xarray: not installed
+- yarl: not installed
+- zipp: MIT

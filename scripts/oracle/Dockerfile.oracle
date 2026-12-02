@@ -1,0 +1,2 @@
+# Placeholder: the oracle image is chosen and pinned by digest after license_gate review (docs/decisions/deps.md).
+FROM python:3.12-slim

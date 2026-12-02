@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="t d">
+  <title id="t">sat-obs architecture</title>
+  <desc id="d">Pipeline from satellite products through readers, geometry and forward models, error covariance, time series, inversion and asset products to contracts. Geometry, the observation data model, references and the test harness are built; every other stage is planned.</desc>
+  <style>
+    :root { --bg:#ffffff; --fg:#1f2328; --mut:#57606a; --built-f:#dafbe1; --built-s:#1a7f37; --plan-f:#f6f8fa; --plan-s:#8c959f; --bar-f:#ddf4ff; --bar-s:#0969da; --line:#57606a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1117; --fg:#e6edf3; --mut:#9da7b3; --built-f:#12361f; --built-s:#3fb950; --plan-f:#161b22; --plan-s:#6e7681; --bar-f:#0c2d4d; --bar-s:#58a6ff; --line:#9da7b3; }
+    }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--fg); }
+    .bg { fill: var(--bg); }
+    .title { font-size: 20px; font-weight: 600; }
+    .h { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12.5px; fill: var(--mut); }
+    .tag { font-size: 12px; font-weight: 600; }
+    .built { fill: var(--built-f); stroke: var(--built-s); stroke-width: 2; }
+    .plan { fill: var(--plan-f); stroke: var(--plan-s); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .bar { fill: var(--bar-f); stroke: var(--bar-s); stroke-width: 2; }
+    .arr { stroke: var(--line); stroke-width: 2; fill: none; }
+    .head { fill: var(--line); }
+  </style>
+  <rect class="bg" width="900" height="480"/>
+  <text class="title" x="10" y="28">sat-obs: from satellite products to asset-level products</text>
+
+  <!-- row 1 -->
+  <rect class="plan" x="10" y="60" width="190" height="100" rx="8"/>
+  <text class="h" x="24" y="88">1 Products</text>
+  <text class="s" x="24" y="110">OPERA DISP, NISAR, GNSS</text>
+  <text class="tag" x="24" y="146">planned</text>
+
+  <rect class="plan" x="240" y="60" width="190" height="100" rx="8"/>
+  <text class="h" x="254" y="88">2 Readers</text>
+  <text class="s" x="254" y="110">io, storage, fetch</text>
+  <text class="tag" x="254" y="146">planned</text>
+
+  <rect class="built" x="470" y="60" width="190" height="100" rx="8"/>
+  <text class="h" x="484" y="86">3 Geometry, forward</text>
+  <text class="s" x="484" y="106">geometry, conventions: built</text>
+  <text class="s" x="484" y="124">forward models: planned</text>
+  <text class="tag" x="484" y="146" style="fill:var(--built-s)">partly built</text>
+
+  <rect class="plan" x="700" y="60" width="190" height="100" rx="8"/>
+  <text class="h" x="714" y="88">4 Error covariance</text>
+  <text class="s" x="714" y="110">noise as operators</text>
+  <text class="tag" x="714" y="146">planned</text>
+
+  <!-- arrows row 1 -->
+  <path class="arr" d="M200 110 H228"/><path class="head" d="M240 110 l-12 -6 v12 z"/>
+  <path class="arr" d="M430 110 H458"/><path class="head" d="M470 110 l-12 -6 v12 z"/>
+  <path class="arr" d="M660 110 H688"/><path class="head" d="M700 110 l-12 -6 v12 z"/>
+
+  <!-- connector row1 -> row2 -->
+  <path class="arr" d="M795 160 V190 H105 V208"/><path class="head" d="M105 220 l-6 -12 h12 z"/>
+
+  <!-- row 2 -->
+  <rect class="plan" x="10" y="220" width="190" height="100" rx="8"/>
+  <text class="h" x="24" y="248">5 Time series</text>
+  <text class="s" x="24" y="270">SBAS-style, GNSS tie</text>
+  <text class="tag" x="24" y="306">planned</text>
+
+  <rect class="plan" x="240" y="220" width="190" height="100" rx="8"/>
+  <text class="h" x="254" y="248">6 Inversion</text>
+  <text class="s" x="254" y="270">Bayesian, coverage tests</text>
+  <text class="tag" x="254" y="306">planned</text>
+
+  <rect class="plan" x="470" y="220" width="190" height="100" rx="8"/>
+  <text class="h" x="484" y="248">7 Asset products</text>
+  <text class="s" x="484" y="270">intervals, screening</text>
+  <text class="tag" x="484" y="306">planned</text>
+
+  <rect class="plan" x="700" y="220" width="190" height="100" rx="8"/>
+  <text class="h" x="714" y="248">8 Contracts</text>
+  <text class="s" x="714" y="270">interop, CLI</text>
+  <text class="tag" x="714" y="306">planned</text>
+
+  <path class="arr" d="M200 270 H228"/><path class="head" d="M240 270 l-12 -6 v12 z"/>
+  <path class="arr" d="M430 270 H458"/><path class="head" d="M470 270 l-12 -6 v12 z"/>
+  <path class="arr" d="M660 270 H688"/><path class="head" d="M700 270 l-12 -6 v12 z"/>
+
+  <!-- foundation bar -->
+  <rect class="bar" x="10" y="350" width="880" height="70" rx="8"/>
+  <text class="h" x="24" y="374">Built foundation under every stage</text>
+  <text class="s" x="24" y="395">observation data model (DisplacementStack, StackSpec, Provenance), model registry,</text>
+  <text class="s" x="24" y="412">reference registry (9 verified keys), tolerances, test harness</text>
+
+  <!-- legend -->
+  <rect class="built" x="10" y="446" width="22" height="14" rx="3"/>
+  <text class="s" x="40" y="458">built and tested</text>
+  <rect class="plan" x="170" y="446" width="22" height="14" rx="3"/>
+  <text class="s" x="200" y="458">planned, not yet built</text>
+  <text class="s" x="890" y="458" text-anchor="end">Safety line: outputs inform and prioritize; they never state a structure is safe.</text>
+</svg>
