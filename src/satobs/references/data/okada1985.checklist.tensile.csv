@@ -1,0 +1,18 @@
+# source: Okada, Y. (1985) Surface deformation due to shear and tensile faults in a half-space. Bull. Seismol. Soc. Am. 75(4), 1135-1154, doi:10.1785/BSSA0750041135; primary copy https://www.bosai.go.jp/e/pdf/Okada_1985_BSSA.pdf
+# locator: Table 2 "Checklist for Numerical Calculations", journal p. 1149 (PDF page 15 of 20, printed rotated 90 deg), rows Tensile of Cases 1 to 4; footnotes a-d same page; units statement p. 1150 text after eq. (42)
+# date read: 2026-12-02
+# transcriber: A and B (two independent provenance-auditor calls, double entry per gates.md rule 6; scripts/write_table.py --compare style check on 180 shared cells: 0 differences; merged file derived from artifacts/transcriptions/okada1985.checklist.A.csv and .B.csv)
+# slip component: tensile (U = U3)
+# units: case 1 (point source) values are in units of U*DeltaSigma; cases 2 to 4 (finite rectangular source) in units of U; x y d L W are in the same arbitrary length unit; delta_deg in degrees; derivative columns carry displacement-per-length
+# medium: lambda = mu in all cases (footnotes of Table 2 and p. 1150 text)
+# footnote a: Point source: x = 2; y = 3; d = 4; delta = 70 deg.
+# footnote b: Finite source: x = 2; y = 3; d = 4; delta = 70 deg; L = 3; W = 2.
+# footnote c: Finite source: x = 0; y = 0; d = 4; delta = 90 deg; L = 3; W = 2.
+# footnote d: Finite source: x = 0; y = 0; d = 4; delta = -90 deg; L = 3; W = 2.
+# columns (all numeric): case,source_type,x,y,d,delta_deg,L,W,ux,uy,uz,dux_dx,dux_dy,duy_dx,duy_dy,duz_dx,duz_dy
+# source_type code: 0 = point source (case 1), 1 = finite rectangular source (cases 2 to 4); L and W are nan for the point source (none printed)
+# cell values are exactly as printed (E-notation, signs kept); band = half unit of the last printed digit of each cell
+1,0,2,3,4,70,nan,nan,-3.572E-4,+3.531E-4,-2.007E-4,-1.360E-4,+5.073E-4,-6.773E-5,+6.811E-4,+7.541E-5,+8.104E-4
+2,1,2,3,4,70,3,2,-2.660E-4,+1.056E-2,+3.214E-3,-5.655E-4,+1.993E-3,-1.066E-3,+1.230E-2,-3.730E-4,+1.040E-2
+3,1,0,0,4,90,3,2,+1.223E-2,0,-1.606E-2,-4.182E-3,0,0,-2.325E-3,-9.146E-3,0
+4,1,0,0,4,-90,3,2,+3.507E-3,0,-7.740E-3,-1.770E-3,0,0,-7.345E-4,-1.843E-3,0

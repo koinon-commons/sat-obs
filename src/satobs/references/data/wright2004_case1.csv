@@ -1,0 +1,13 @@
+# source: Wright T.J., Parsons B.E., Lu Z., Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, L01607, 2004, doi:10.1029/2003GL018827; SMU-hosted full text https://smu.edu/lyle/departments/cee/faculty/~/media/F46FCADE29A74C8CAD9D89D09942CCC1.ashx (page images read; publisher copy not read)
+# locator: Table 1 case 1 row (journal p. 2, printed page 2 of 5; rendered at 130 dpi and read visually) plus Section 2.1 para [8] (p. 2) and para [7] (p. 2) for composition and azimuth convention
+# date read: 2026-12-07
+# transcriber: A and B (two independent transcriptions, rule 6 satisfied 2026-12-07; call B artifacts/transcriptions/wright2004_table1.B.csv, zero differing cells; backed by independent numpy recomputation of DOP)
+# printed row: case 1; satellite azimuth alpha = -12 deg, -168 deg; incidence theta = 23 deg, 43 deg; look direction R (right-looking)
+# convention (para [7]): azimuths -12 deg ascending and -168 deg descending, 'measured clockwise from local north' (satellite azimuth, Table 1 footnote a)
+# composition (para [8]): 'range changes are observed for two different incidence angles on both ascending and descending swaths' so the four tracks are the product of the two azimuths and the two incidence angles; the product is the paper's text, the table prints only the two lists
+# columns (all numeric): track,azimuth_deg,incidence_deg,look_sign
+# look_sign: +1 = right-looking (printed R)
+1,-12,23,1
+2,-12,43,1
+3,-168,23,1
+4,-168,43,1

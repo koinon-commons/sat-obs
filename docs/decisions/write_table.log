@@ -1,0 +1,7 @@
+okada1985.checklist.strike_slip - af28cce5fe774d60d91c2836a2e28cee5d3aa8a4f318005863f70cc14c971f26 2026-12-02 double-entry rule 6: 180 shared cells, 0 differences
+okada1985.checklist.dip_slip - 3c4ff37da72012f78d8864850bbdbe2111ac13e1d7d662641157d8762bcc2e1a 2026-12-02 double-entry rule 6: 180 shared cells, 0 differences
+okada1985.checklist.tensile - 6ab6f0e8451bf015693fbb3fb20854f45526c21a7201caa409967d54cf939fdc 2026-12-02 double-entry rule 6: 180 shared cells, 0 differences
+wright2004_case1 - 42fc3a0e557d7448f1dfd467dbd1c50227c24229f41f70ee35b9ea480688d676 2026-12-07 initial
+wright2004_table1 - e776b9e06ee3a4b275a8cecc06b8c5dcd8691830f430df9bb8e688a80d446edd 2026-12-07 initial
+wright2004_case1 71ec895bfef4c56ba416be67ae3fb5263897a5d6087ed3cf3b5ca155174ed992 71ec895bfef4c56ba416be67ae3fb5263897a5d6087ed3cf3b5ca155174ed992 2026-12-07 update header comments after double-entry confirmation (rule 6); data rows unchanged
+wright2004_table1 7b53c931cba720f0925ff9b7f1159e8f17f287ac996d6c2b628f28a72f1589a5 7b53c931cba720f0925ff9b7f1159e8f17f287ac996d6c2b628f28a72f1589a5 2026-12-07 update header comments after double-entry confirmation (rule 6); data rows unchanged

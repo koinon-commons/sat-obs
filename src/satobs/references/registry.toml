@@ -1,0 +1,476 @@
+# Reference registry (KICKOFF Appendix G). All entries start UNVERIFIED; only the provenance-auditor changes this.
+
+[speed_of_light]
+value = 299792458.0
+band = 0.0
+band_kind = "exact (defining constant)"
+units = "m/s"
+status = "VERIFIED"
+method = "tabulated"
+source = "BIPM, The International System of Units (SI Brochure), 9th edition, Table 1 / defining constants (https://www.bipm.org/en/measurement-units/si-defining-constants, read 2026-12-02)"
+locator = "Table of seven defining constants, row c"
+quote = "Defining constant | Numerical value | Unit ... c | 299 792 458 | m s-1"
+
+[wgs84.a]
+value = 6378137.0
+band = 0.0
+band_kind = "exact (defining parameter)"
+units = "m"
+status = "VERIFIED"
+method = "tabulated"
+source = "NGA, World Geodetic System 1984 (WGS 84 G1674) frame definition sheet, Responsible Organization: National Geospatial-Intelligence Agency; copy hosted at https://www.unoosa.org/pdf/icg/2012/template/WGS_84.pdf, read 2026-12-02. NGA.STND.0036_1.0.0 itself NOT read (nsgreg.nga.mil and earth-info.nga.mil unreachable)."
+locator = "Defining Parameters table, page 2, row Semi-major Axis"
+quote = "Semi-major Axis | a | 6378137.0 meters"
+
+[wgs84.inv_f]
+value = 298.257223563
+band = 0.0
+band_kind = "exact (defining parameter)"
+units = "dimensionless (1/f)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NGA, World Geodetic System 1984 (WGS 84 G1674) frame definition sheet, Responsible Organization: National Geospatial-Intelligence Agency; copy hosted at https://www.unoosa.org/pdf/icg/2012/template/WGS_84.pdf, read 2026-12-02. NGA.STND.0036_1.0.0 itself NOT read (nsgreg.nga.mil and earth-info.nga.mil unreachable)."
+locator = "Defining Parameters table, page 2, row Flattening Factor of the Earth"
+quote = "Flattening Factor of the Earth | 1/f | 298.257223563"
+
+[sentinel1_cband.frequency_hz]
+value = 5.405e9
+band = 0.0
+band_kind = "nominal (published without tolerance)"
+units = "Hz"
+status = "VERIFIED"
+method = "tabulated"
+source = "ESA/Copernicus SentiWiki, Sentinel-1 Mission page (https://sentiwiki.copernicus.eu/web/s1-mission), read 2026-12-02"
+locator = "Table 2, key parameters of the Sentinel-1 C-SAR instrument, row Centre frequency"
+quote = "Centre frequency 5.405 GHz (corresponding to a wavelength of ~5.55 cm)"
+
+[sentinel1_cband.wavelength_m]
+value = 0.055465764662349676
+band = 0.0
+band_kind = "derived exactly from nominal frequency"
+units = "m"
+status = "VERIFIED"
+method = "derived"
+source = "Derived from speed_of_light (BIPM) and sentinel1_cband.frequency_hz (ESA); cross-check ESA states ~5.55 cm"
+locator = "lambda = c / f"
+quote = "Derivation: lambda = 299792458 m/s / 5.405e9 Hz = 0.0554658 m; ESA Table 2: 'wavelength of ~5.55 cm'"
+
+[sentinel1_cband.incidence_min_deg]
+value = 29.1
+band = 0.0
+band_kind = "published"
+units = "deg"
+status = "VERIFIED"
+method = "tabulated"
+source = "ESA/Copernicus SentiWiki, Sentinel-1 Mission page (https://sentiwiki.copernicus.eu/web/s1-mission), read 2026-12-02"
+locator = "Table 5, Interferometric Wide swath mode, row Incidence angle range (lower end)"
+quote = "Incidence angle range 29.1° - 46.0°"
+
+[sentinel1_cband.incidence_max_deg]
+value = 46.0
+band = 0.0
+band_kind = "published"
+units = "deg"
+status = "VERIFIED"
+method = "tabulated"
+source = "ESA/Copernicus SentiWiki, Sentinel-1 Mission page (https://sentiwiki.copernicus.eu/web/s1-mission), read 2026-12-02"
+locator = "Table 5, Interferometric Wide swath mode, row Incidence angle range (upper end)"
+quote = "Incidence angle range 29.1° - 46.0°"
+
+[sentinel1_cband.look_side_sign]
+value = 1.0
+band = 0.0
+band_kind = "categorical"
+units = "+1 = right-looking, -1 = left-looking (numeric encoding chosen by satobs; source states the word)"
+status = "VERIFIED"
+method = "tabulated"
+source = "ESA/Copernicus SentiWiki, Sentinel-1 Products page (https://sentiwiki.copernicus.eu/web/s1-products), read 2026-12-02"
+locator = "S1 Products > SAR Products Overview, first paragraph"
+quote = "The Sentinel-1 C-band radar antenna beam illuminates the ground to the right side of the satellite."
+
+[nisar_lband.frequency_hz]
+value = 1.257e9
+band = 40.0e6
+band_kind = "published (+/- 40 MHz as listed in the source frequency row)"
+units = "Hz"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL, NISAR Science Users' Handbook, Oct 2018 / Sept 2019 edition (https://assets.science.nasa.gov/content/dam/science/missions/nisar/nisar-jpl/pdf/NISAR_FINAL_9-6-19.pdf), read 2026-12-02"
+locator = "Table 4-3 Major mission and instrument characteristics, row Frequency, L-band column; Table 4-6 lists nominal 'Radar Center Frequency ... L-band 1260 MHz'"
+quote = "Frequency 3.2 GHz ± 37.5 MHz | 1.257 GHz ± 40 MHz"
+
+[nisar_lband.wavelength_m]
+value = 0.2384983754972156
+band = 0.0
+band_kind = "derived exactly from nominal frequency"
+units = "m"
+status = "VERIFIED"
+method = "derived"
+source = "Derived from speed_of_light (BIPM) and nisar_lband.frequency_hz (NASA/JPL); cross-check NASA states 24 cm"
+locator = "lambda = c / f"
+quote = "Derivation: lambda = 299792458 m/s / 1.257e9 Hz = 0.238498 m; NASA: 'NASA's 24 cm wavelength L-band Synthetic Aperture Radar (L-SAR)'"
+
+[nisar_lband.look_side_sign]
+value = -1.0
+band = 0.0
+band_kind = "categorical"
+units = "+1 = right-looking, -1 = left-looking (numeric encoding chosen by satobs; source states the word)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL, NISAR Science Users' Handbook (https://assets.science.nasa.gov/content/dam/science/missions/nisar/nisar-jpl/pdf/NISAR_FINAL_9-6-19.pdf), read 2026-12-02; also https://nisar.jpl.nasa.gov/mission/observatory/radars/"
+locator = "Handbook section 4 mission characteristics list; radars page L-SAR paragraph"
+quote = "Left-looking for the entire mission"
+
+# opera_disp_s1_spec is split into sub-keys. Document read 2026-12-02: "Product Specification Document for Surface Displacement
+# from Sentinel-1 A/B Product", OPERA DISP-S1 VERSION 1.0.0, JPL D-108772, Rev - Preliminary, February 28, 2025
+# (https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DISP_S1_Final_Product_Spec.pdf, linked from
+# https://www.earthdata.nasa.gov/data/catalog/asf-opera-l3-disp-s1-v1-1). The cover states the official version location is "TBD".
+# Facts read but not encodable as a finite value (recorded here, not as registry leaves):
+#  - Table 4-2 root-group variable names (type, shape, units): displacement (float32, 2D, meters); short_wavelength_displacement
+#    (float32, 2D, meters); temporal_coherence, phase_similarity, estimated_phase_quality, recommended_mask, water_mask,
+#    connected_component_labels, persistent_scatterer_mask, shp_counts (unitless); timeseries_inversion_residuals (float32, 2D, radians);
+#    time and reference_time (float64, 1D, seconds); x, y (float64, 1D, meters). Table 4-3 /corrections group: ionospheric_delay,
+#    solid_earth_tide, perpendicular_baseline (float32, 2D, meters), reference_point (int64 scalar, attributes give where the reference phase was taken).
+#  - Reference definition (Sec 2.3): "Because each DISP-S1 product is relative to a specified date, end users can add up the displacement
+#    from multiple products if they wish to create a displacement time series which spans longer than one reference epoch." Reference date
+#    is in the filename and metadata; the reference epoch may change (after many dates, or after large geophysical events).
+#  - Fill values: the PSD states NO _FillValue or NaN convention for displacement; only a metadata item "nodata_pixel_count" ("Number of nodata
+#    pixels") and the recommended_mask (0 bad, 1 good). A fill value for displacement therefore stays NOT verified from this document.
+#  - Grid (Sec 2.2, Table 2-2): fixed frame-based UTM grid, "pixel is area", origin upper-left, X east, Y south, coordinates at pixel centre (CF).
+
+[opera_disp_s1_spec.displacement_sign_toward_platform]
+value = 1.0
+band = 0.0
+band_kind = "categorical"
+units = "+1 = positive displacement is apparent motion toward the platform (numeric encoding chosen by satobs; source states the words); displacement units meters"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1 Product Specification, Version 1.0.0, JPL D-108772 Rev - Preliminary, 2025-02-28 (https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DISP_S1_Final_Product_Spec.pdf), read 2026-12-02"
+locator = "Section 4.2, Table 4-2 (Product Imagery Layers, root group), variable displacement, float32 2D meters, document page 19"
+quote = "displacement float32 2D meters: Displacement along the radar Line-of-Sight (LOS) direction. Positive values indicate apparent motion towards the platform."
+
+[opera_disp_s1_spec.short_wavelength_displacement_sign_toward_platform]
+value = 1.0
+band = 0.0
+band_kind = "categorical"
+units = "+1 = positive displacement is apparent motion toward the platform (numeric encoding chosen by satobs; source states the words); displacement units meters"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1 Product Specification, Version 1.0.0, JPL D-108772 Rev - Preliminary, 2025-02-28 (https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DISP_S1_Final_Product_Spec.pdf), read 2026-12-02"
+locator = "Section 4.2, Table 4-2, variable short_wavelength_displacement, float32 2D meters, document page 19"
+quote = "short_wavelength_displacement float32 2D meters: Displacement in Line-of-Sight (LOS) with long-wavelength signals removed. Positive values indicate apparent motion towards the platform."
+
+[opera_disp_s1_spec.correction_application_coefficient]
+value = -1.0
+band = 0.0
+band_kind = "categorical"
+units = "coefficient multiplying /corrections/ionospheric_delay and /corrections/solid_earth_tide when added to /displacement (-1 = subtract); both layers in meters"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1 Product Specification, Version 1.0.0, JPL D-108772 Rev - Preliminary, 2025-02-28 (https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DISP_S1_Final_Product_Spec.pdf), read 2026-12-02"
+locator = "Section 4.3, Table 4-3 (Corrections Group), variables ionospheric_delay and solid_earth_tide, document pages 20-21"
+quote = "ionospheric_delay ... Subtract from /displacement to apply as a correction. ... solid_earth_tide ... Subtract from /displacement to apply as a correction."
+
+[opera_disp_s1_spec.posting_m]
+value = 30.0
+band = 0.0
+band_kind = "published"
+units = "m (posting in both Easting and Northing; UTM grid; effective resolution coarser due to multi-looking)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1 Product Specification, Version 1.0.0, JPL D-108772 Rev - Preliminary, 2025-02-28 (https://d2pn8kiwq2w21t.cloudfront.net/documents/OPERA_DISP_S1_Final_Product_Spec.pdf), read 2026-12-02"
+locator = "Section 2.2 DISP-S1 Overview, second paragraph, and Table 2-2, document pages 12-13"
+quote = "The pixel spacings of the DISP-S1 product in East and North directions are 30 and 30 meters, respectively, organized on a projected UTM coordinate system (Table 2-2)."
+
+# opera_disp_s1_static_spec is split into sub-keys. Document read 2026-12-02: "OPERA Level-3 Surface Displacement Static Layers from
+# Sentinel-1 (DISP-S1-STATIC) Product Specification", Version 1.0.0, JPL D-108762 Rev. A, March 20, 2025
+# (https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/OPERA_DISP_S1_STATIC_ProductSpec_v1.0.0_D-108762_Rev_A_2025-03-20.pdf,
+# linked from https://www.earthdata.nasa.gov/data/catalog/asf-opera-l3-disp-s1-static-v1-1).
+# Layers per Sec 3 and 4.1 (cloud-optimized GeoTIFFs, 30 m UTM/WGS84, same grid as DISP-S1): line_of_sight_enu (3 bands: east, north, vertical
+# components of the LOS unit vector), dem (OPERA DEM v1.1 from Copernicus DEM, resampled), layover_shadow_mask (uint8 classes 0,1,2,3, fill 255).
+# The PSD lists NO standalone incidence-angle or heading layer. Incidence follows from the vertical band only if needed (not recorded here).
+# The LOS unit vectors are stored rounded to 16 bits of Float32 (Sec 4).
+
+[opera_disp_s1_static_spec.los_unit_vector_points_to_satellite]
+value = 1.0
+band = 0.0
+band_kind = "categorical"
+units = "+1 = LOS unit vector (bands E, N, U) points from the ground pixel to the satellite, so band 3 (vertical) is positive (numeric encoding chosen by satobs; source states the words)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1-STATIC Product Specification, Version 1.0.0, JPL D-108762 Rev. A, 2025-03-20 (https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/OPERA_DISP_S1_STATIC_ProductSpec_v1.0.0_D-108762_Rev_A_2025-03-20.pdf), read 2026-12-02"
+locator = "Section 4.1.1 Line-of-sight unit vector, document page 12"
+quote = "The line of sight (LOS) unit vector is a 3-band raster containing the east, north, and vertical component of the unit vector. The convention is that the vector points from the ground pixel to the satellite (i.e. the vertical component in band 3 is positive)."
+
+[opera_disp_s1_static_spec.posting_m]
+value = 30.0
+band = 0.0
+band_kind = "published"
+units = "m (UTM/WGS84 grid, both axes)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1-STATIC Product Specification, Version 1.0.0, JPL D-108762 Rev. A, 2025-03-20 (https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/OPERA_DISP_S1_STATIC_ProductSpec_v1.0.0_D-108762_Rev_A_2025-03-20.pdf), read 2026-12-02"
+locator = "Section 3.2 Spatial Organization, document page 11 (and Table 2-2)"
+quote = "DISP-S1-STATIC products are distributed onto a uniformly spaced, north-south, and west-east aligned UTM/WGS84 grid with a 30 meter pixel spacing."
+
+[opera_disp_s1_static_spec.layover_shadow_mask_fill_value]
+value = 255.0
+band = 0.0
+band_kind = "published"
+units = "uint8 class code (invalid sample)"
+status = "VERIFIED"
+method = "tabulated"
+source = "NASA/JPL OPERA, DISP-S1-STATIC Product Specification, Version 1.0.0, JPL D-108762 Rev. A, 2025-03-20 (https://cumulus.asf.earthdatacloud.nasa.gov/PUBLIC/DATA/OPERA/OPERA_DISP_S1_STATIC_ProductSpec_v1.0.0_D-108762_Rev_A_2025-03-20.pdf), read 2026-12-02"
+locator = "Section 4.1.3 Layover shadow mask, class list, document pages 12-13"
+quote = "Class 255: Invalid sample (fill value)"
+
+[mogi1958]
+value = 0.75
+band = 0.0
+band_kind = "derived exactly (rule 1); dimensionless coefficient c in uz = c * a^3 P / mu * f / (f^2 + d^2)^(3/2), ur = c * a^3 P / mu * d / (f^2 + d^2)^(3/2), c = 3/4 (Mogi's lambda = mu, Poisson ratio 1/4)"
+units = "dimensionless"
+status = "VERIFIED"
+method = "derived"
+source = "Mogi K., Relations between the eruptions of various volcanoes and the deformations of the ground surfaces around them, Bull. Earthq. Res. Inst. Univ. Tokyo 36(2), 99-134, 1958; scanned full text read from the UTokyo repository (https://repository.dl.itc.u-tokyo.ac.jp/record/33924/files/ji0362002.pdf, DOI 10.15083/0000033924), read 2026-12-02. Printing note: in eq. (1) the printed U_z second bracket reads R/(Z^2+R^2)^(3/2) where Z/(Z^2+R^2)^(3/2) is needed for eq. (2) to follow (SymPy below); the derivation uses the printed eq. (1) with that single symbol corrected and eq. (2) as printed."
+locator = "Section 3, page 105, eq. (1) (displacements U_R, U_z of a half-space for a small sphere, a/f << 1, mu = lambda) and eq. (2) (surface values at Z = -f); radial distance d = R"
+quote = "Derivation (SymPy, run 2026-12-02): with A = a^3 P/(4 mu), substitute Z = -f into primary eq. (1). U_R: the first term -A*R/(f^2+R^2)^(5/2)*(5f^2-14f^2+8f^2-R^2) = -A*R/(f^2+R^2)^(5/2)*(-(f^2+R^2)) = +A*R/(f^2+R^2)^(3/2), the bracket adds 2*A*R/(f^2+R^2)^(3/2), so sympy.simplify(U_R(Z=-f) - 3*A*R/(f^2+R^2)^(3/2)) = 0. U_z: polynomial 7(-f)^3+38f*f^2-68f^2*f+40f^3+4fR^2-fR^2 = 3f(f^2+R^2), plus bracket (Z + 2f)/(..)^(3/2) = f/(..)^(3/2) and Z/(Z^2+R^2)^(3/2) = -f/(f^2+R^2)^(3/2), so sympy.simplify(U_z(Z=-f) - 3*A*f/(f^2+R^2)^(3/2)) = 0 (with the printed R in place of Z the residual is P*a^3*(R+f)/(4*mu*(R^2+f^2)^(3/2)), not zero). Result equals printed eq. (2): Delta d = 3 a^3 P d / (4 mu (f^2+d^2)^(3/2)), Delta h = 3 a^3 P f / (4 mu (f^2+d^2)^(3/2)). Coefficient 3/4; ratio U_R/U_z = d/f (sympy: R/f). Consistency with the standard (1-nu) a^3 P/mu form: sympy gives nu = lambda/(2(lambda+mu)) = 1/4 at lambda = mu, so 1 - nu = 3/4 (cross-check only, not a source). Paper text: 'The equations (1) are first aproximation for the case of a/f<<1. If, take Z=-f, the surface deformation is obtained as follows'; P = change of hydro-static pressure in the sphere, a = radius, f = depth of centre, mu(=lambda) = Lame's constant."
+
+[okada1985.checklist.strike_slip]
+band = nan
+band_kind = "per cell: half unit of the last printed digit of each value (3 mantissa decimals, E-notation); band is not a single scalar"
+units = "case 1 in U*DeltaSigma, cases 2 to 4 in U (U = U1); columns case, source_type (0 point, 1 finite), x, y, d, delta_deg (deg), L, W, then ux uy uz dux_dx dux_dy duy_dx duy_dy duz_dx duz_dy"
+status = "VERIFIED"
+method = "tabulated"
+source = "Okada, Y. (1985) Surface deformation due to shear and tensile faults in a half-space. Bull. Seismol. Soc. Am. 75(4), 1135-1154; primary copy https://www.bosai.go.jp/e/pdf/Okada_1985_BSSA.pdf, read 2026-12-02. Double entry (rule 6): two independent transcriptions, 180 shared cells, 0 differences."
+locator = "Table 2, p. 1149, row Strike of Cases 1 to 4 (strike-slip (U1)); units statement p. 1150 after eq. (42)"
+quote = "TABLE 2 CHECKLIST FOR NUMERICAL CALCULATIONS. Footnotes: a Point source: x = 2; y = 3; d = 4; delta = 70 deg. b Finite source: x = 2; y = 3; d = 4; delta = 70 deg; L = 3; W = 2. c Finite source: x = 0; y = 0; d = 4; delta = 90 deg; L = 3; W = 2. d Finite source: x = 0; y = 0; d = 4; delta = -90 deg; L = 3; W = 2. (Page-1150 text: medium lambda = mu; case 1 in units of U*DeltaSigma, cases 2 to 4 in units of U.)"
+data = "data/okada1985.checklist.strike_slip.csv"
+sha256 = "af28cce5fe774d60d91c2836a2e28cee5d3aa8a4f318005863f70cc14c971f26"
+
+[okada1985.checklist.dip_slip]
+band = nan
+band_kind = "per cell: half unit of the last printed digit of each value (3 mantissa decimals, E-notation); band is not a single scalar"
+units = "case 1 in U*DeltaSigma, cases 2 to 4 in U (U = U2); columns case, source_type (0 point, 1 finite), x, y, d, delta_deg (deg), L, W, then ux uy uz dux_dx dux_dy duy_dx duy_dy duz_dx duz_dy"
+status = "VERIFIED"
+method = "tabulated"
+source = "Okada, Y. (1985) Surface deformation due to shear and tensile faults in a half-space. Bull. Seismol. Soc. Am. 75(4), 1135-1154; primary copy https://www.bosai.go.jp/e/pdf/Okada_1985_BSSA.pdf, read 2026-12-02. Double entry (rule 6): two independent transcriptions, 180 shared cells, 0 differences."
+locator = "Table 2, p. 1149, row Dip of Cases 1 to 4 (dip-slip (U2)); units statement p. 1150 after eq. (42)"
+quote = "TABLE 2 CHECKLIST FOR NUMERICAL CALCULATIONS. Footnotes: a Point source: x = 2; y = 3; d = 4; delta = 70 deg. b Finite source: x = 2; y = 3; d = 4; delta = 70 deg; L = 3; W = 2. c Finite source: x = 0; y = 0; d = 4; delta = 90 deg; L = 3; W = 2. d Finite source: x = 0; y = 0; d = 4; delta = -90 deg; L = 3; W = 2. (Page-1150 text: medium lambda = mu; case 1 in units of U*DeltaSigma, cases 2 to 4 in units of U.)"
+data = "data/okada1985.checklist.dip_slip.csv"
+sha256 = "3c4ff37da72012f78d8864850bbdbe2111ac13e1d7d662641157d8762bcc2e1a"
+
+[okada1985.checklist.tensile]
+band = nan
+band_kind = "per cell: half unit of the last printed digit of each value (3 mantissa decimals, E-notation); band is not a single scalar"
+units = "case 1 in U*DeltaSigma, cases 2 to 4 in U (U = U3); columns case, source_type (0 point, 1 finite), x, y, d, delta_deg (deg), L, W, then ux uy uz dux_dx dux_dy duy_dx duy_dy duz_dx duz_dy"
+status = "VERIFIED"
+method = "tabulated"
+source = "Okada, Y. (1985) Surface deformation due to shear and tensile faults in a half-space. Bull. Seismol. Soc. Am. 75(4), 1135-1154; primary copy https://www.bosai.go.jp/e/pdf/Okada_1985_BSSA.pdf, read 2026-12-02. Double entry (rule 6): two independent transcriptions, 180 shared cells, 0 differences."
+locator = "Table 2, p. 1149, row Tensile of Cases 1 to 4 (tensile (U3)); units statement p. 1150 after eq. (42)"
+quote = "TABLE 2 CHECKLIST FOR NUMERICAL CALCULATIONS. Footnotes: a Point source: x = 2; y = 3; d = 4; delta = 70 deg. b Finite source: x = 2; y = 3; d = 4; delta = 70 deg; L = 3; W = 2. c Finite source: x = 0; y = 0; d = 4; delta = 90 deg; L = 3; W = 2. d Finite source: x = 0; y = 0; d = 4; delta = -90 deg; L = 3; W = 2. (Page-1150 text: medium lambda = mu; case 1 in units of U*DeltaSigma, cases 2 to 4 in units of U.)"
+data = "data/okada1985.checklist.tensile.csv"
+sha256 = "6ab6f0e8451bf015693fbb3fb20854f45526c21a7201caa409967d54cf939fdc"
+
+[terzaghi_consolidation]
+value = 0.19673073952370503
+band = 0.0
+band_kind = "derived exactly (rule 1); time factor T_v at 50 percent average degree of consolidation, to double precision"
+units = "dimensionless (T_v = c_v t / H^2)"
+status = "VERIFIED"
+method = "derived"
+source = "Terzaghi K., Theoretical Soil Mechanics, Wiley, New York, and Chapman and Hall, London, copyright 1943, eighth printing; scanned full text read from the Internet Archive (https://archive.org/details/in.ernet.dli.2015.5818, file 2015.5818.Theoretical-Soil-Mechanics.pdf), read 2026-12-02. Printing note: eq. 101(3a) prints sin[(2N+1) pi z/(2H)] while conditions 101(2b,2c) put the impermeable base at z = 0 and the drained surface at z = H; the printed sine series satisfies the PDE and the conditions only with z measured from the drained surface (cos form for z from the base). The averaged result eq. 102(7) and the value here do not depend on that choice."
+locator = "Art. 99 p. 271 eqs. 99(5)-(8) (Darcy, continuity, c_v = k/(gamma_w m_v), du/dt = c_v d2u/dz2); Art. 101 p. 274 eqs. 101(2a-d), 101(3a), 101(3b) (series solution, T_v = c_v t/H^2); Art. 102 p. 282 eqs. 102(7), 102(8b) (settlement and degree of consolidation U)"
+quote = "Derivation (SymPy and mpmath, run 2026-12-02): printed eq. 101(3a) u = (4/pi) p1 sum_{N>=0} 1/(2N+1) sin[(2N+1) pi z/(2H)] exp(-(2N+1)^2 pi^2 T_v/4) with T_v = c_v t/H^2; sympy.simplify(d_t(term) - c_v d_zz(term)) = 0 for every term, so eq. 99(8) holds. Integrating each term over 0..H and dividing by H gives 8 p1 exp(-(2N+1)^2 pi^2 T_v/4)/(pi^2 (2N+1)^2), hence U = 1 - (8/pi^2) sum_{N>=0} exp(-(2N+1)^2 pi^2 T_v/4)/(2N+1)^2, identical to the bracket of printed eq. 102(7). Solving U(T_v) = 1/2 with mpmath findroot (30 digits) gives T_v = 0.196730739523705028406 (also T_v = 0.848085408046025 at U = 0.9). Paper text: 'T_v = c_v t / H^2 = k t / (gamma_w m_v H^2) ... represents an independent variable, called the time factor. It has the dimension of a pure number.'"
+
+# thermal_expansion_steel_concrete is split into sub-keys. Primary standards: Eurocode EN 1991-1-5:2003, EN 1992-1-1:2004, EN 1993-1-1:2005
+# (+AC:2006), read 2026-12-02 as the CEN text published by Public.Resource.Org under the EU Edict of Government notice (copies fetched from
+# https://www.phd.eng.br/wp-content/uploads/2015/12/en.1991.1.5.2003.pdf, en.1992.1.1.2004.pdf, en.1993.1.1.2005.pdf). The official CEN/BSI
+# paywalled originals were not read; the page images were read and the numbers checked visually (the PDF text layer drops digits).
+# The two standards agree: structural steel 12e-6 /K (concrete-only or steel-only structures), concrete 10e-6 /K; for steel in composite
+# concrete-steel structures both EN 1991-1-5 Note 6 and EN 1993-1-1 3.2.6 Note give 10e-6 /K. Not a CONFLICT: different stated contexts.
+# AASHTO LRFD (6.5e-6 and 6.0e-6 per deg F) was NOT read (paywalled; only secondary FHWA tables found), so no US-code value is recorded.
+
+[thermal_expansion_steel_concrete.steel_per_k]
+value = 12.0e-6
+band = 0.0
+band_kind = "nominal design value (Eurocode, published without tolerance; EN 1993-1-1 states it for T <= 100 deg C)"
+units = "1/K"
+status = "VERIFIED"
+method = "tabulated"
+source = "EN 1993-1-1:2005 (+AC:2006) Eurocode 3, text as published by Public.Resource.Org (https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.1.2005.pdf), read 2026-12-02; same value in EN 1991-1-5:2003 Annex C Table C.1"
+locator = "EN 1993-1-1 clause 3.2.6 Design values of material coefficients, para (1), last item, document page 28; EN 1991-1-5 Annex C Table C.1 row Structural steel, document page 43"
+quote = "coefficient of linear thermal expansion alpha = 12 x 10^-6 per K (for T <= 100 deg C)"
+
+[thermal_expansion_steel_concrete.steel_in_composite_per_k]
+value = 10.0e-6
+band = 0.0
+band_kind = "nominal design value for composite structures (published without tolerance)"
+units = "1/K"
+status = "VERIFIED"
+method = "tabulated"
+source = "EN 1993-1-1:2005 (+AC:2006) (https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.1.2005.pdf) and EN 1991-1-5:2003 (https://www.phd.eng.br/wp-content/uploads/2015/12/en.1991.1.5.2003.pdf), Public.Resource.Org text, read 2026-12-02"
+locator = "EN 1993-1-1 clause 3.2.6 NOTE, document page 28; EN 1991-1-5 Annex C Table C.1 NOTE 6, document page 43"
+quote = "NOTE For calculating the structural effects of unequal temperatures in composite concrete-steel structures to EN 1994 the coefficient of linear thermal expansion is taken as alpha = 10 x 10^-6 per K."
+
+[thermal_expansion_steel_concrete.concrete_per_k]
+value = 10.0e-6
+band = 0.0
+band_kind = "nominal design value (Eurocode default 'unless more accurate information is available'; lightweight-aggregate concrete is 7e-6 per EN 1991-1-5)"
+units = "1/K"
+status = "VERIFIED"
+method = "tabulated"
+source = "EN 1992-1-1:2004 Eurocode 2, text as published by Public.Resource.Org (https://www.phd.eng.br/wp-content/uploads/2015/12/en.1992.1.1.2004.pdf), read 2026-12-02; same value in EN 1991-1-5:2003 Annex C Table C.1"
+locator = "EN 1992-1-1 clause 3.1.3 para (5), document page 30; EN 1991-1-5 Annex C Table C.1 row Concrete except as under, document page 43"
+quote = "(5) Unless more accurate information is available, the linear coefficient of thermal expansion may be taken equal to 10 .10^-6 K^-1."
+
+[okada1985.limits]
+value = 1.0
+band = 0.0
+band_kind = "exact (rule 1): dimensionless coefficient c in U*DeltaSigma = c * U*L*W for the far-field limit of the finite source (c = 1, from the integration (21) of the point-source integrand over the source area); the same entry records the strike-reversal and mirror sign tables and linearity in the quote"
+units = "dimensionless"
+status = "VERIFIED"
+method = "derived"
+source = "Okada Y., Surface deformation due to shear and tensile faults in a half-space, Bull. Seismol. Soc. Am. 75(4), 1135-1154, 1985; primary copy https://www.bosai.go.jp/e/pdf/Okada_1985_BSSA.pdf (scanned page images read 2026-12-02; journal pagination). Equations transcribed in artifacts/transcriptions/okada1985.equations.md (scratch, not committed)."
+locator = "Fig. 1 and text p. 1138 (conventions, U1/U2/U3 as hanging-wall relative to foot-wall, sin 2delta < 0 flips U2); point source eqs. (8)-(12) pp. 1140-1141 with U*DeltaSigma; finite source eqs. (21)-(24) p. 1143 (x-xi', y-eta' cos d, d-eta' sin d substitution, Chinnery notation), displacements (25)-(28) p. 1144, cos(delta)=0 forms (29) and definitions (30) p. 1145, strains (31)-(36) pp. 1145-1147, tilts (37)-(41) pp. 1147-1148, singularity rules (i)-(iii) p. 1148; Table 2 and footnotes a-d p. 1149; units statement p. 1150 after eq. (42)"
+quote = "Derivation (SymPy 1.13.1 and mpmath, run 2026-12-02 and 2026-12-05, scripts okada_derive*.py in the auditor scratchpad; only formulas read in the paper are used). Notation: f_k,c(xi,eta,q) is the bracket of eqs. (25) strike k=1, (26) dip k=2, (27) tensile k=3, component c in (x,y,z), I1..I5 from (28) or from (29) when cos(delta)=0, ytilde = eta cos d + q sin d, dtilde = eta sin d - q cos d, p,q,R,X from (12),(30); the surface displacement is the Chinnery sum f(x,p) - f(x,p-W) - f(x-L,p) + f(x-L,p-W) (24); the point source is eqs. (8)-(11) with U*DeltaSigma. (a) FAR-FIELD POINT-SOURCE LIMIT. The paper builds the finite source (21)-(23) by replacing (x,y,d) in the point-source equations by (x-xi', y-eta' cos d, d-eta' sin d) and integrating over int_0^L dxi' int_0^W deta' with the slip U constant, so DeltaSigma is replaced by dxi' deta' and a source of area L*W with uniform slip U carries U*DeltaSigma -> U*L*W (coefficient c = 1, value stored). With xi = x - xi', eta = p - eta' the integrand is the point source at (xi, ytilde, dtilde) because q = ytilde sin d - dtilde cos d is unchanged. SymPy: sympy.diff(f_k,c, xi, eta) - point_k,c(x=xi, y=ytilde, d=dtilde) = 0 EXACTLY (rational arithmetic, R and X integers, rational sin/cos, lambda = mu) at 1080 points for all nine (k,c) with the cos(delta) != 0 forms (28), and at 720 points for all nine (k,c) with the cos(delta)=0 forms (29) at sin d = +1 and -1 (0 nonzero residuals); mpmath 50 digits at random points and random delta/mu ratio: max |residual| < 7e-50 for all 18 cases. Hence f||(L,W -> 0) = L*W*d2f/(dxi deta)|(x,p) = L*W*point source; direct check with eq. (24) at x=2,y=3,d=4,delta=70 deg, lambda=mu: max relative deviation of finite/(L*W) from point is 6.36e-4, 6.36e-7, 6.36e-10 at L=W=1e-3, 1e-6, 1e-9 (linear in L, as expected); delta=+90 and -90 (forms (29)): 5.3e-7 and 5.1e-7 at 1e-6. (b) STRIKE REVERSAL, vertical fault (cos d = 0, sin d = +1 and -1; identical tables for both). Reversing the strike direction is the map x -> L - x, y -> -y (rotation by 180 deg about z, fault again occupies 0 <= xi' <= L); with the same d, L, W and unchanged U, mpmath 50 digits, 10 random points per case, max residual 3e-51: u(L-x,-y) = s * u(x,y) with s(ux,uy,uz) = strike-slip U1: (-,-,+); dip-slip U2: (+,+,-); tensile U3: (-,-,+). Equivalently the physical field is preserved (u_x,u_y reversed, u_z kept) when U1 and U3 are unchanged and U2 changes sign (hanging-wall and foot-wall swap sides). Exact symbolic parity (sympy.simplify residual 0) of f under (xi,q) -> (-xi,-q) holds for strike-slip f_x,f_y,f_z (e = +1,+1,-1), dip-slip f_x (-1) and tensile f_x (+1); for the other dip and tensile components the R+xi terms are not parity-symmetric term by term, only the Chinnery sum is, and that sign is established by the 50-digit numerical check above. (c) VERTICAL-FAULT MIRROR y -> -y at fixed x (observation points on either side of the fault plane, y != 0), exact: sympy.simplify(f(xi,eta,-q) - e f(xi,eta,q)) = 0 for all nine (k,c), sin d = +1 and -1, so u(x,-y) = e u(x,y) with e(ux,uy,uz) = strike U1: (-,+,-); dip U2: (-,+,-); tensile U3: (+,-,+); confirmed through the Chinnery sum with 50-digit mpmath (residual 0.0). (d) LINEARITY: each of (8)-(10) and (25)-(27) carries U1, U2, U3 as an overall factor; sympy.simplify(expand(u(a*U + b*V) - a*u(U) - b*u(V))) = [0, 0, 0] for both the finite source (25)-(27) and the point source (8)-(10), U = (U1,U2,U3), V = (V1,V2,V3). Extra checks of the transcription: strains and tilts (13)-(20) and (31)-(41, cos d != 0 forms) agree with x,y-derivatives of the displacements to 1e-16 or better (the cos(delta)=0 forms (35),(41) were not machine-checked). WHAT THE PAPER PRINTS FOR THE SPECIAL CASES: cos(delta)=0 forms of I1, I3, I4, I5 are printed in eq. (29) (I2 keeps its form from (28)), of J1, J2 in (35) and of K1, K3 in (41), with the printed warning that sin d = +1 and -1 are two cases; singularity rules p. 1148: (i) q = 0 set atan(xi eta/(q R)) = 0 in (25)-(27); (ii) xi = 0 set I5 = 0 in (28); (iii) R + eta = 0 (only when sin d < 0 and xi = q = 0) set all terms with R + eta in a denominator to zero in (25)-(40) and replace ln(R+eta) by -ln(R-eta) in (28),(29). Table 2 case 3 (delta = 90) needs (29) and rule (i); case 4 (delta = -90, x=y=0, xi in {0,-3}, eta in {-4,-6}, q = 0) needs (29) and rule (iii). NOT printed: any rule for R + xi = 0 (does not occur in cases 3 and 4, where xi in {0,-3} and eta != 0), and any explicit statement of a dip range such as -90 <= delta <= 90; negative dip is covered only by the p. 1138 remark (sin 2delta < 0 gives normal-fault sense for U2), rule (iii) 'only when sin delta < 0', the discussion item that earlier formulas 'cannot be evaluated in case of delta = -pi/2', and Table 2 case 4. Printed conventions: x along strike, z up with the medium in z <= 0, d = depth of the reference edge (eta' = 0), source element at horizontal offset eta' cos d and depth d - eta' sin d, L along strike, W along dip, U1/U2/U3 strike-slip/dip-slip/tensile with each vector the movement of the hanging-wall side block relative to the foot-wall side block; medium lambda = mu and units U*DeltaSigma (point) or U (finite) in Table 2 (p. 1150)."
+
+[hanssen2001]
+value = 1.6666666666666667
+band = 0.0
+band_kind = "exact exponent as printed (rational 5/3); the exponent of the tropospheric-delay structure function D_S(rho) = C_S^2 rho^(5/3)"
+units = "dimensionless exponent"
+status = "VERIFIED"
+method = "tabulated"
+source = "Hanssen R.F., Radar Interferometry: Data Interpretation and Error Analysis, Kluwer Academic Publishers, 2001. Read in the TU Delft doctoral-thesis edition of the same work (Ceg_hanssen_20010320.PDF, https://repository.tudelft.nl/record/uuid:a83859d5-c034-427e-b6a9-114c4b008d19, scanned page images read for personal verification, pagination is the thesis edition) on 2026-12-02; the Kluwer book itself was not read, so book page numbers may differ"
+locator = "Chapter 4, Section 4.7.2 Theory, pp. 133-137: eq. (4.7.1) Kolmogorov refractivity structure function D_N(rho) = C_N^2 rho^(2/3) for l_i << rho << l_o (and C_N^2 l_i^(-4/3) rho^2 for rho << l_i); eq. (4.7.2)-(4.7.4) power spectra k^(-5/3), k^(-8/3), k^(-11/3) for 1D, 2D, 3D; eq. (4.7.9) D_S(rho) = (1/sin^2 theta_inc) double integral of [D_N(R2) - D_N(R1)] dz1 dz2; eq. (4.7.10) D_S(rho) = C_S^2 rho^(5/3), p. 135; eq. (4.7.11) P_S(k) proportional to k^(-8/3) (1D profile) or k^(-11/3) (2D surface), p. 136; eq. (4.7.13)-(4.7.14) D_phi(rho) = C_phi (P0/f0^(-beta)) rho^(beta-1) for P(f) = P0 (f/f0)^(-beta); eq. (4.7.17)-(4.7.19) interferogram structure function is the sum of the two acquisitions, D_ifg = 2 D_sar"
+quote = "D_S(rho) = C_S^2 rho^(5/3), (4.7.10) 'in comparison with the 2/3-exponent of the refractivity in eq. (4.7.1)'; D_N(rho) = C_N^2 rho^(2/3) for l_i << rho << l_o (4.7.1); D_phi(rho) = C_phi (P0/f0^(-beta)) rho^(beta-1) (4.7.13); P_phi,ifg(f) = 2 P_phi,sar(f), D_phi,ifg(rho) = 2 D_phi,sar(rho) (4.7.18)-(4.7.19). Equations transcribed from the scanned page images; the printed range of validity of (4.7.10) is not stated beside the equation in the pages read, so no regime boundary is recorded here (cross-check: Emardson et al. 2003 eq. (27) restates D(R) = gamma L^gamma, citing Treuhaft and Lanyi 1987 for 2/3 at large L and 5/3 at small L)."
+
+[emardson2003]
+value = 2.5
+band = 0.1
+band_kind = "one-sigma fit uncertainty printed in Table 1 (normalized so chi^2 = 1); coefficient c of sigma = c L^a + k H for 7-day interferograms"
+units = "mm per km^a (sigma in mm, L and H in km; a = 0.50 and k = 4.8 mm/km for the same row)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Emardson T.R., Simons M., Webb F.H., Neutral atmospheric delay in interferometric synthetic aperture radar applications: Statistical description and mitigation, J. Geophys. Res. 108(B5), 2231, doi:10.1029/2002JB001781, 2003; full text read from the author-hosted copy (https://topex.ucsd.edu/pub/sandwell/Venus_InSAR/atmosphere/Simons_Insar_atmo_2003.pdf), read 2026-12-02"
+locator = "Section 2, eq. (5) sigma = c L^a + k H, page ETG 4-4, Table 1 row T = 7 days; abstract (c, a, k about 2.5, 0.5, 4.8; validity L about 10-800 km, H 0-3 km); Section 4 eqs. (26)-(27) sigma = sqrt(2 D(R)), D(R) = gamma L^gamma, page ETG 4-6"
+quote = "Table 1, T = 7 days: a = 0.50 +/- 0.005, c = 2.5 +/- 0.1, k = 4.8 +/- 0.2 (3995 data points); 'These values correspond to s in mm and L and H in units of km.' Text: 'for the remaining discussion we use c = 2.5 and a = 0.5 as representative of long term interferograms'. Abstract: 'For distances of 100 and 10 km with negligible height differences, s is estimated to be approximately 25 and 8 mm, respectively.' (c L^a = 2.5 x 10^1 = 25 mm at 100 km needs a = 1/2 and gives 2.5 x 3.16 = 7.9 mm at 10 km, consistent.) Structure-function link: 'which is equal to the spatial structure function. Hence s can be written as s = sqrt(2 D(R)) ... D(R) = gamma L^gamma ... Our estimate of a = 0.5 corresponds to gamma = 1.' Here sigma is the standard deviation of the zenith neutral-delay double difference (two sites, two epochs; paper eq. (22)), i.e. one interferogram's zenith noise, not a slant-range value."
+
+[lohman_simons2005]
+value = 0.5
+band = 0.0
+band_kind = "derived exactly (rule 1); coefficient of the structure function in C_n(r) = sigma^2 - 0.5 S(r) for stationary zero-mean noise"
+units = "dimensionless"
+status = "VERIFIED"
+method = "derived"
+source = "Lohman R.B. and Simons M., Some thoughts on the use of InSAR data to constrain models of surface deformation: Noise structure and data downsampling, Geochem. Geophys. Geosyst. 6, Q01007, doi:10.1029/2004GC000841, 2005; full text read from the Caltech authors repository (https://authors.library.caltech.edu/records/xz6kz-fpn84/files/LOHggg05a.pdf), read 2026-12-02"
+locator = "Section 2 (Data Covariance), page 3 of 12, eqs. (1)-(3) covariance C_n(r) and structure function S(r) and their relation; eqs. (4)-(5) autocorrelation and structure-function estimators; eq. (6) synthetic exponential covariance C_ij = exp(-L_ij/L_c); Section 3 eqs. (8)-(9) boxcar-averaged data D_i and R-based (data-resolution) downsampling, page 6-7 of 12"
+quote = "Derivation (SymPy, run 2026-12-02): printed eq. (2) S(r) = E[(f(x) - f(x+r))^2] with f zero mean and stationary, so E[f(x)^2] = E[f(x+r)^2] = sigma^2 and, by printed eq. (1), E[f(x) f(x+r)] = C_n(r). Expanding, S = 2 sigma^2 - 2 C_n(r) (sympy.expand((a-b)**2) with a**2 -> sigma2, b**2 -> sigma2, a*b -> C gives S = -2*C + 2*sigma2), hence sympy.solve for C gives C_n(r) = sigma^2 - S(r)/2, identical to printed eq. (3) 'Cn(r) = s^2 - S(r)/2'; coefficient of S is 1/2. Paper text: 'where s^2 is the variance of noise within the image. Our assumption of stationary, isotropic noise implies that both Cn and S are functions only of the scalar distance r.' Also printed: 'Many of the interferograms we examined have empirically estimated Cd that decay exponentially over some scale length Lc' (eq. 6), and the inferred variance only approaches the input variance when the window is several times larger than the correlation length (Fig. 3). Downsampling algorithm (Section 3) is a procedure, not a number, and is not recorded as a value."
+
+[bamler_hartl1998]
+value = nan
+band = nan
+status = "UNVERIFIED"
+source = "Bamler and Hartl, Inverse Problems 14(4), R1-R54, 1998, doi:10.1088/0266-5611/14/4/001"
+locator = "interferometric phase statistics: variance versus coherence and looks (not yet read in the primary source)"
+quote = ""
+notes = "Downgraded from VERIFIED (derived) on 2026-12-02: the paper could not be read (IOP paywalled; TUM, DLR elib and Stuttgart Photogrammetric Week copies tried and not found or a different paper). The auditor derived pi^2/3 (single-look phase variance at zero coherence) and the Cramer-Rao form (1-g^2)/(2 N g^2) from the circular complex Gaussian model, which agrees with Rodriguez and Martin 1992 eq. (25), but the multilook variance-versus-coherence statistics that P04-C03 and P08-C01 need were not read or derived. The SymPy derivation text is in git history (commit that verified this entry)."
+
+[touzi1999]
+value = nan
+band = nan
+status = "UNVERIFIED"
+source = "Touzi R., Lopes A., Bruniquel J., Vachon P.W., Coherence estimation for SAR imagery, IEEE Trans. Geosci. Remote Sens. 37(1), 135-149, 1999, doi:10.1109/36.739146"
+locator = "coherence-magnitude pdf, bias and variance versus true coherence and number of looks, large-N expansion (equation numbers not read)"
+quote = ""
+notes = "Primary text NOT read (2026-12-07), nothing recorded from memory. Tried: Semantic Scholar API (openAccessPdf status CLOSED), Unpaywall (is_oa false, no oa_locations, no repository copy), Crossref (metadata only), IEEE Xplore stamp URL (HTTP 418 to a script client), Wayback copy of the IEEE stamp URL (HTML page, no PDF), Nokia Bell Labs publication page (abstract only), ResearchGate (no full text), Semantic Scholar page (abstract and table fragments only), archive.org advancedsearch (0 hits), core.ac.uk/download/41756599.pdf (Cloudflare challenge page, not a PDF; unrelated Optical Society paper per search snippet), scholar.archive.org (session verification wall), CiteSeerX (Wayback redirect page). Needs a licensed copy (IEEE Xplore, interlibrary loan) supplied by the human. Abstract only (secondary): the averaged sample coherence magnitude is biased for high-resolution coherence maps and the bias falls at coarser resolution. Planned leaves once readable: touzi1999.pdf, touzi1999.bias, touzi1999.variance, touzi1999.large_n (rule 1 derived against the printed equations), plus any printed numeric table under rule 6 double entry."
+
+[rodriguez_martin1992]
+value = 0.5
+band = 0.0
+band_kind = "exact prefactor of the phase variance sigma_phi^2 = c (1 - gamma^2) / (N_L gamma^2), obtained by squaring printed eq. (25), whose prefactor is 1/sqrt(2 N_L); the printed quantity is the standard deviation"
+units = "rad^2 per look (dimensionless prefactor)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Rodriguez E. and Martin J.M., Theory and design of interferometric synthetic aperture radars, IEE Proceedings-F 139(2), 147-159, April 1992; full text (scanned page images read) from a copy archived at the Wayback Machine (https://web.archive.org/web/2020id_/https://data-ww3.ifremer.fr/BIB/Rodriguez_Martin_IEEPROC1992.pdf), read 2026-12-02. Independently cross-checked by SymPy (Fisher information of an N-look circular complex Gaussian pair), see bamler_hartl1998; restated as eq. (2) of Fielding et al. 2005"
+locator = "Section 3 Interferometric phase estimation, p. 149, eq. (24) MLE phase estimator and eq. (25) Cramer-Rao bound; Fig. 3 p. 150 (Monte Carlo versus bound); eq. (20) p. 149 correlation gamma = |alpha| / (1 + R_SN^-1)"
+quote = "Printed: 'The Cramer-Rao bound [10] for the phase-standard deviation was shown to be given by <(Phi - <Phi>)^2>^(1/2) = (1/sqrt(2 N_L)) sqrt(1 - gamma^2) / gamma' (25), N_L the number of looks; 'The phase standard deviation approaches this limit asymptotically as the number of looks increases.' MLE estimator Phi = arctan[Im{sum_n v1^(n) v2*^(n)} / Re{sum_n v1^(n) v2*^(n)}] (24); decorrelation delta = 1 - gamma; at least four looks recommended (p. 149-150). Squaring (25): variance = (1 - gamma^2) / (2 N_L gamma^2), so the recorded value 0.5 is the coefficient in variance = 0.5 (1 - gamma^2) / (N_L gamma^2)."
+
+[berardino2002]
+value = 1.0
+band = 0.0
+band_kind = "derived exactly (rule 1); value is the incidence-matrix entry A(j, IE_j) = +1 (A(j, IS_j) = -1) of the SBAS system A phi = d_phi; the velocity design matrix B has entries B(j,k) = t_k - t_{k-1}"
+units = "dimensionless"
+status = "VERIFIED"
+method = "derived"
+source = "Berardino P., Fornaro G., Lanari R., Sansosti E., A new algorithm for surface deformation monitoring based on small baseline differential SAR interferograms, IEEE Trans. Geosci. Remote Sens. 40(11), 2375-2383, 2002, DOI 10.1109/TGRS.2002.803792; author-hosted full text read from https://igppweb.ucsd.edu/~fialko/insar/berardino_2002.pdf (page images, 9 pages), read 2026-12-02. Printing note: the sentence after eq. (16) gives the entry as B(j,k) = t_{k+1} - t_k for IS_j+1 <= k <= IE_j, which is one index off relative to the summation in eq. (15) with v_k = (phi_k - phi_{k-1})/(t_k - t_{k-1}) from eq. (14); the derivation uses eqs. (14)-(15), and the entry is B(j,k) = t_k - t_{k-1} in that indexing."
+locator = "Section II, p. 2376 eqs. (3)-(8) (phi, d_phi, IS, IE, d_phi_j = phi(t_IEj) - phi(t_ISj), A phi = d_phi, A(j,ISj) = -1 if ISj != 0, A(j,IEj) = +1); p. 2377 eqs. (9)-(13) (LS and SVD minimum-norm solution, rank N-L+1 for L subsets) and eqs. (14)-(16) (velocity unknowns v_k, design matrix B, B v = d_phi); p. 2378 eqs. (17)-(21) (v = M p, cubic model)"
+quote = "Derivation (SymPy, run 2026-12-02, N = 5 acquisitions, interferograms (IS,IE) = (0,2),(1,3),(2,5),(3,5)): with v_k = (phi_k - phi_{k-1})/(t_k - t_{k-1}) (eq. 14), sympy.simplify(sum_{k=IS+1}^{IE} (t_k - t_{k-1}) v_k - (phi_IE - phi_IS)) = 0 for every interferogram, so eq. (15) reproduces eq. (6); stacking gives B v = d_phi (eq. 16) with B(j,k) = t_k - t_{k-1} for IS_j+1 <= k <= IE_j and zero elsewhere, and sympy.simplify(B*v - d_phi) = 0 (zero vector). numpy check: this two-subset network gives rank(B) = 4 < 5 unknowns, consistent with the rank-deficiency remark that the minimum-norm SVD solution (eqs. 10-13) resolves. Paper text: 'in order to guarantee a physically sound solution, we manipulate the equation system in (7) in such a way to replace the unknowns with the mean phase velocity between time-adjacent acquisitions'; 'Note that the matrix B is again an M x N matrix'; 'A(j,IS_j) = -1 if IS_j != 0, A(j,IE_j) = +1 and zero otherwise'."
+
+[wright2004]
+value = 11.7
+band = 0.05
+band_kind = "published to one decimal (rounding half-width); relative error (dilution of precision, sigma = 1) in the north component for Case 1 (right-looking, azimuths -12 and -168 deg, incidence 23 and 43 deg), reproduced by SymPy to 3 significant figures"
+units = "dimensionless (multiples of sigma)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Wright T.J., Parsons B.E., Lu Z., Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, L01607, 2004, DOI 10.1029/2003GL018827; full text (5 pages, page images read) from https://smu.edu/lyle/departments/cee/faculty/~/media/F46FCADE29A74C8CAD9D89D09942CCC1.ashx, header and DOI match the GRL article, read 2026-12-02. The publisher (Wiley/AGU) copy was not read."
+locator = "Section 2, p. 1 paras [5]-[6], eqs. (1)-(3) (r = -p u, R = -P u, u_hat = -(P^T S_R^-1 P)^-1 P^T S_R^-1 R, S_u = (P^T S_R^-1 P)^-1); p. 2 eq. (4) (S_u = sigma^2 (P^T P)^-1), Table 1 (eps_x, eps_y, eps_z = 0.9, 11.7, 1.6 for case 1; 1.0, 4.8, 0.6 case 2a; 1.2, 2.0, 0.6 case 2b; 0.7, 3.1, 0.4 case 3), Section 2.1 para [8] (north insensitivity), Abstract"
+quote = "Paper text: 'The north component is always the most difficult to resolve from data from near-polar orbiting satellites.' (Abstract); 'It can be seen that the error in the north component of the ground displacement is much larger than in the other components. The difficulty in resolving the north component results from the near-polar orbits and the small angular separation of the different line-of-sight observations' (para [8], p. 2); 'Let p be the unit row vector (px, py, pz), pointing from the ground to the satellite in a local east; north; up reference frame ... r = -p u' (para [5], p. 1). Derivation check (SymPy, run 2026-12-02): with p = (-sin(th) sin(look), -sin(th) cos(look), cos(th)), look azimuth = satellite azimuth +90 deg (right-looking) or -90 deg (left-looking), eq. (2) with Sigma = I gives sympy.simplify(u_hat - u) = 0 for R = -P u (case 1 P), and sqrt(diag((P^T P)^-1)) = (0.920, 11.7, 1.63) case 1, (1.02, 4.81, 0.577) case 2a, (1.15, 2.00, 0.577) case 2b, (0.650, 3.06, 0.425) case 3, matching Table 1 to its printed precision. The north error is large because near-polar azimuths (-12, -168 deg) put the horizontal LOS component almost along east-west."
+
+[wright2004_case1]
+band = nan
+band_kind = "exact integers as printed; the four-row composition is the product of the printed azimuth list and incidence list, taken from Section 2.1 para [8]"
+units = "degrees; columns track, azimuth_deg (satellite azimuth, clockwise from local north), incidence_deg, look_sign (+1 right-looking)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Wright T.J., Parsons B.E., Lu Z., Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, L01607, 2004, DOI 10.1029/2003GL018827; SMU-hosted full text https://smu.edu/lyle/departments/cee/faculty/~/media/F46FCADE29A74C8CAD9D89D09942CCC1.ashx, header and DOI match, Table 1 page rendered and read visually and via extracted text (the two agree), read 2026-12-07. The publisher (Wiley/AGU) copy was not read. Rule 6 satisfied 2026-12-07: a second, independent transcription (call id B, made without sight of the first; artifacts/transcriptions/wright2004_table1.B.csv) agrees on every cell (geometry, look code and all 12 printed DOP values) with zero differences. Note: the paper prints the case 1 azimuth list, incidence list and look direction but does not print the four-track product explicitly; the four-row composition follows from Section 2.1 para [8] ('two different incidence angles on both ascending and descending swaths') and is corroborated, as evidence only, by a numpy recomputation of the DOP from eqs. (1)-(4) reproducing the printed values."
+locator = "Table 1 row 1 (journal p. 2, printed page 2 of 5): alpha = -12 deg, -168 deg; theta = 23 deg, 43 deg; L/R = R; Section 2.1 para [8] (p. 2) composition; Section 2 para [7] (p. 2) azimuth convention"
+quote = "Table 1 columns: 'alpha (a Satellite Azimuth)', 'theta (b Incidence angle)', 'L/R (c Look direction. L = Left-looking; R = Right-looking)'; case 1 prints -12, -168 / 23, 43 / R. Para [7]: 'we calculate the dilution of precision assuming azimuths of -12 deg for ascending passes and -168 deg for descending passes, measured clockwise from local north.' Para [8]: 'We first consider the case where range changes are observed for two different incidence angles on both ascending and descending swaths ... If the two incidence angles are assumed to be 23 deg and 43 deg, the relative errors of the vector components are given in Table 1.' Composition CONFIRMED: four rows (-12,23), (-12,43), (-168,23), (-168,43), all right-looking. Independent numpy recomputation (2026-12-07) with p = (-sin th sin(az+90), -sin th cos(az+90), cos th), eq. (4) with sigma = 1: sqrt(diag((P^T P)^-1)) = (0.9197, 11.691, 1.625), matching the printed 0.9, 11.7, 1.6."
+data = "data/wright2004_case1.csv"
+sha256 = "71ec895bfef4c56ba416be67ae3fb5263897a5d6087ed3cf3b5ca155174ed992"
+
+[wright2004_table1]
+band = nan
+band_kind = "per cell: half unit of the last printed digit (one decimal, 0.05) for eps_x, eps_y, eps_z; geometry columns exact"
+units = "eps in multiples of sigma (dimensionless); columns case_index (1=case 1, 2=2a, 3=2b, 4=3), az1_deg, az2_deg, theta1_deg, theta2_deg (nan if not printed), look_code (0=R, 1=L,R), eps_x (east), eps_y (north), eps_z (up)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Wright T.J., Parsons B.E., Lu Z., Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, L01607, 2004, DOI 10.1029/2003GL018827; SMU-hosted full text https://smu.edu/lyle/departments/cee/faculty/~/media/F46FCADE29A74C8CAD9D89D09942CCC1.ashx, header and DOI match, Table 1 page rendered and read visually and via extracted text (the two agree), read 2026-12-07. The publisher (Wiley/AGU) copy was not read. Rule 6 satisfied 2026-12-07: a second, independent transcription (call id B, made without sight of the first; artifacts/transcriptions/wright2004_table1.B.csv) agrees on every cell (geometry, look code and all 12 printed DOP values) with zero differences. Note: the paper prints the case 1 azimuth list, incidence list and look direction but does not print the four-track product explicitly; the four-row composition follows from Section 2.1 para [8] ('two different incidence angles on both ascending and descending swaths') and is corroborated, as evidence only, by a numpy recomputation of the DOP from eqs. (1)-(4) reproducing the printed values."
+locator = "Table 1, journal p. 2 (printed page 2 of 5), rows 1, 2a, 2b, 3; footnotes a-d; Section 2.1 [8], 2.2 and 2.3 [10] text"
+quote = "Table 1 'Relative Errors (Dilution of precision) in Vector Components of Ground Displacements Estimated From Observed Line-of-Sight Displacements With sigma = 1', prints case 1: -12,-168 / 23,43 / R / 0.9 11.7 1.6; 2a: -12,-168 / 30 / L,R / 1.0 4.8 0.6; 2b: -30,-150 / 30 / L,R / 1.2 2.0 0.6; 3: -12,-168 / 23,43 / L,R / 0.7 3.1 0.4. Independent numpy recomputation (2026-12-07), eq. (4), sigma = 1: case 1 (0.920, 11.69, 1.625); 2a (1.022, 4.810, 0.577); 2b (1.155, 2.000, 0.577); 3 (0.650, 3.060, 0.425), all rounding to the printed values."
+data = "data/wright2004_table1.csv"
+sha256 = "7b53c931cba720f0925ff9b7f1159e8f17f287ac996d6c2b628f28a72f1589a5"
+
+[fielding2005]
+value = -1.0
+band = 0.0
+band_kind = "sign convention, exact: damage appears as a NEGATIVE correlation difference, difference = coseismic-pair correlation minus pre-event-pair correlation"
+units = "sign of (coseismic minus preseismic correlation) at damaged pixels"
+status = "VERIFIED"
+method = "tabulated"
+source = "Fielding E.J., Talebian M., Rosen P.A., Nazari H., Jackson J.A., Ghorashi M., Walker R., Surface ruptures and building damage of the 2003 Bam, Iran, earthquake mapped by satellite synthetic aperture radar interferometric correlation, J. Geophys. Res. 110, B03302, doi:10.1029/2004JB003299, 2005; full text read from an archived copy of the Cambridge eprints PDF (https://web.archive.org/web/2016id_/http://eprints.esc.cam.ac.uk/1643/1/Fielding_Talebian_Rosen_et_al__JGR110_%282005%29.pdf), read 2026-12-02"
+locator = "Section 2.2 eq. (1) complex correlation gamma and eq. (2) phase-sigma correlation (pp. 3-4 of 15); Section 3.2 Correlation Difference Mapping of Building Damage, paras [23]-[25] (the quoted sentences are on p. 11 of 15; para [23] opens on an earlier page) and para [19] (p. 9 of 15); Table 1 interferograms i1 (preseismic, 6-month pair) and i2 (coseismic, 35-day pair)"
+quote = "Section 3.2 [23]: 'we took the correlation map for the 6-month pair (i1 in Table 1) before the event and subtracted it from the coseismic correlation map (i2 in Table 1) to produce a correlation difference map (Figure 8). Negative correlation change (red on Figure 8a) shows areas that were modified by the earthquake or other processes during the 35 days of the i2 interferogram interval, but were not modified in the previous 6 months. The damage to the city of Bam and surface fault rupture features ... stand out on this correlation difference as strongly negative changes.' [24]: 'For the correlation difference maps, we used the phase-sigma correlation described in section 3.1.2, which has a spatial resolution of about 120 m and uses roughly 200 total samples.' [25]: 'The correlation difference will work best when the baselines are similar.' Eq. (1): gamma = <g1 g2*> / sqrt(<|g1|^2><|g2|^2>), |gamma| used, averaging over adjacent SAR pixels (at least five). Eq. (2): sigma_phi = (1/sqrt(2N)) sqrt(1 - gamma^2)/gamma, inverted for |gamma|. Abstract: 'We map the damage to buildings by measuring the change from high correlation to low correlation where buildings were destroyed by the earthquake.'"
+
+[yun2015]
+value = 3.0
+band = 0.0
+band_kind = "exact; side length of the square coherence estimation window"
+units = "pixels (window is 3 x 3 pixels)"
+status = "VERIFIED"
+method = "tabulated"
+source = "Yun S.-H., Hudnut K., Owen S., Webb F., Simons M., Sacco P., Gurrola E., Manipon G., Liang C., Fielding E., Milillo P., Hua H., Coletta A., Rapid damage mapping for the 2015 Mw 7.8 Gorkha earthquake using synthetic aperture radar data from COSMO-SkyMed and ALOS-2 satellites, Seismol. Res. Lett. 86(6), 1549-1556, doi:10.1785/0220150152, 2015; full text read from the Caltech authors repository (https://authors.library.caltech.edu/records/wmk83-bve93/files/1549.full.pdf), read 2026-12-02"
+locator = "Section 'Damage Proxy Map', p. 1550, left column, paragraph beginning 'We first started with processing raw CSK data'; and the preceding paragraph describing the reference and coseismic pairs; Table 1 (SAR data parameters)"
+quote = "'The DPM algorithm is an improved version of comparing two Interferometric SAR (InSAR) coherence maps from before and after an earthquake to identify pixels that show significantly increased decorrelation (loss of correlation) in the coseismic pair relative to the reference pair.' 'The coherence maps were estimated over 3 x 3 pixel windows after topographic phase was removed using the 1-arcsec SRTM DEM. Resulting coherence pixel values were adjusted to remove estimation bias (Hanssen, 2001; Zebker and Chen, 2005). The coherence maps were registered to each other by calculating dense subpixel offsets with cross correlation on the SAR amplitude images ... After spatial registration, we applied histogram matching to the resampled coseismic coherence map, such that pixel value statistics of it became identical to that of the reference coherence map. We then took the difference of the coherence maps and applied a color map and transparency mask.' Results: 'Color variations from yellow to red indicate increasingly more significant change'; DPM pixel dimension about 30 m. The sign or order of the subtraction is not stated in the text read."
+
+[talts2018_sbc]
+value = 0.99
+band = 0.0
+band_kind = "stated exactly: the SBC histogram band covers 99 percent of the variation expected under uniformity (0.005 to 0.995 quantiles of Binomial(N, 1/(L+1)))"
+units = "probability"
+status = "VERIFIED"
+method = "tabulated"
+source = "Talts S., Betancourt M., Simpson D., Vehtari A., Gelman A., Validating Bayesian Inference Algorithms with Simulation-Based Calibration, arXiv:1804.06788v2 [stat.ME], 21 Oct 2020 (https://arxiv.org/pdf/1804.06788), full text read 2026-12-02. The published version (the same title) was not read."
+locator = "Section 4.1, p. 5 (rank statistic and Theorem 1); Algorithm 1 and the paragraphs after it, p. 6 (SBC procedure, histogram over L+1 bins, 99 percent gray band)"
+quote = "'the rank statistic of the prior sample relative to the posterior sample, r({f(th_1), ..., f(th_L)}, f(th~)) = sum_{l=1}^{L} I[f(th_l) < f(th~)] in [0, L], will be uniformly distributed across the integers [0, L].' (Section 4.1, p. 5; Theorem 1: for th~ ~ pi(th), y~ ~ pi(y | th~), {th_1..th_L} ~ pi(th | y~), the rank statistic of any one-dimensional random variable is uniformly distributed over the integers [0, L].) Algorithm 1 (p. 6): initialise a histogram with bins centered around 0..L; for n in N: draw a prior sample th~ ~ pi(th), draw y~ ~ pi(y | th~), draw posterior samples {th_1..th_L} ~ pi(th | y~), and for each one-dimensional random variable f compute the rank statistic and increment the histogram; finally analyse the histogram for uniformity. Band (p. 6): 'each histogram is complemented with a gray band indicating 99% of the variation expected from a uniform histogram. Formally, the vertical extent of the band extends from the 0.005 percentile to the 0.995 percentile of the Binomial(N, (L + 1)^-1) distribution so that under uniformity we expect that, on average, the counts in only one bin in a hundred will deviate outside this band.'"

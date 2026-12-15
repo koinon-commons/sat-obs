@@ -1,0 +1,13 @@
+# source: Wright T.J., Parsons B.E., Lu Z., Toward mapping surface deformation in three dimensions using InSAR, Geophys. Res. Lett. 31, L01607, 2004, doi:10.1029/2003GL018827; SMU-hosted full text https://smu.edu/lyle/departments/cee/faculty/~/media/F46FCADE29A74C8CAD9D89D09942CCC1.ashx (page images read; publisher copy not read)
+# locator: Table 1 'Relative Errors (Dilution of precision) in Vector Components of Ground Displacements Estimated From Observed Line-of-Sight Displacements With sigma = 1', journal p. 2 (printed page 2 of 5), all four printed rows; footnotes a-d same page
+# date read: 2026-12-07
+# transcriber: A and B (two independent transcriptions, rule 6 satisfied 2026-12-07; call B artifacts/transcriptions/wright2004_table1.B.csv, zero differing cells; backed by independent numpy recomputation of DOP)
+# footnote a: Satellite Azimuth. b: Incidence angle. c: Look direction. L = Left-looking; R = Right-looking. d: Dilution of Precision in x, y, and z components.
+# case_index: 1 = case 1; 2 = case 2a; 3 = case 2b; 4 = case 3 (printed labels 1, 2a, 2b, 3)
+# columns (all numeric): case_index,az1_deg,az2_deg,theta1_deg,theta2_deg,look_code,eps_x,eps_y,eps_z
+# theta2_deg is nan where only one incidence angle is printed (cases 2a, 2b); look_code: 0 = R only, 1 = L,R both
+# eps_x, eps_y, eps_z as printed (one decimal), east, north, up
+1,-12,-168,23,43,0,0.9,11.7,1.6
+2,-12,-168,30,nan,1,1.0,4.8,0.6
+3,-30,-150,30,nan,1,1.2,2.0,0.6
+4,-12,-168,23,43,1,0.7,3.1,0.4

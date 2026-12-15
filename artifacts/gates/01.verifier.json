@@ -1,0 +1,7 @@
+{
+ "phase": "01",
+ "verdict": "PASS",
+ "note": "gate C01-C07 rc=0 rerun at 1ac71b9; guard/license/ruff/pyright clean; POLE_FACTOR 20 reproduced: AD Hessian vs mp50 <=1.4e-14 abs (mag 6-38), check_grads order2 rev fails d=0.205,0.25 passes d>=0.3 (centre); scan stricter, no Provenance outside allowed sites",
+ "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+ "time": "2026-12-02T21:56:54.798133+00:00"
+}

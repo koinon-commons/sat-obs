@@ -1,0 +1,43 @@
+name: nightly
+on:
+  schedule:
+    - cron: "0 3 * * 1-6"
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+jobs:
+  cpu-tiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
+      - run: sudo apt-get install -y jq
+      - run: uv sync --frozen --all-extras
+      - name: All CPU tiers including slow and network, with branch coverage
+        run: |
+          # The public tree omits .claude/, init.sh and the agent rule files, which the harness tests need.
+          extra=""
+          if [ ! -d .claude/hooks ]; then extra="--ignore=tests/harness/test_hooks.py"; fi
+          if [ ! -f init.sh ]; then extra="$extra --ignore=tests/harness/test_init.py"; fi
+          if [ ! -f AGENTS.md ]; then extra="$extra --ignore=tests/harness/test_protect_commit.py"; fi
+          uv run pytest -m "not gpu and not oracle" -q --cov --cov-branch --cov-report=xml $extra
+      - name: Executed docs
+        run: uv run sphinx-build -W -b html docs docs/_build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+  mutation:
+    if: github.event.schedule == '0 3 * * 0' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
+      - run: uv sync --frozen
+      - name: Weekly mutmut on stencils, limiters, Riemann solvers and tolerance helpers
+        run: uv run mutmut run --paths-to-mutate src/satobs/testing/tolerances.py

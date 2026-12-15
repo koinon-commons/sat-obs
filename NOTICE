@@ -1,0 +1,7 @@
+sat-obs
+Copyright 2026 Vish Ratnaswamy
+
+Licensed under the Apache License, Version 2.0.
+
+Method references and oracle licenses are listed here as phases add them (primary reference per method; oracle licenses in docs/decisions/deps.md).
+Test and gate harness adapted from phylas-integrity/cfdlab (Apache-2.0), see docs/decisions/harness.md.

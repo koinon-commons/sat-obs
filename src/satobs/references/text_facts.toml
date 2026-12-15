@@ -1,0 +1,413 @@
+# Text-valued spec facts (phase-02 CP-02e). Read through satobs.references.text.reference_text().
+# VERIFIED needs value, quote (verbatim from the PSD), locator, source, document_version, read_date.
+# NOT_STATED records a fact the PSD does not give, with notes of what was tried; asking for it raises by design.
+# pdf_pages is the PDF page index (1-based) holding the quote; DISP-S1 PDF page = printed page + 1, STATIC printed = PDF.
+
+[opera_disp_s1_spec.container_format]
+status = "VERIFIED"
+value = "HDF5 file following the CF-1.8 conventions"
+quote = "distributed as a Hierarchical Data Format version 5 (HDF5) file following the Climate and Forecast (CF)-1.8 conventions"
+locator = "printed p12 (PDF p13), Section 2.2"
+pdf_pages = [13]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.conventions_attr]
+status = "VERIFIED"
+value = "CF-1.8"
+quote = "This attribute should be set to \"CF-1.8\""
+locator = "printed p17 (PDF p18), Table 3-1"
+pdf_pages = [18]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "The attribute is the global attribute Conventions (Table 3-1 row; row label not part of the quote)."
+
+[opera_disp_s1_spec.displacement_dataset]
+status = "VERIFIED"
+value = "displacement: float32 2D meters; displacement along the radar Line-of-Sight (LOS) direction; positive values indicate apparent motion towards the platform"
+quote = "displacement float32 2D meters Displacement along the radar Line-of-Sight (LOS) direction. Positive values indicate apparent motion towards the platform."
+locator = "printed p19 (PDF p20), Table 4-2, row displacement"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.short_wavelength_displacement_dataset]
+status = "VERIFIED"
+value = "short_wavelength_displacement: float32 2D meters; displacement in Line-of-Sight (LOS) with long-wavelength signals removed; positive values indicate apparent motion towards the platform"
+quote = "short_wavelength_displacement float32 2D meters Displacement in Line-of-Sight (LOS) with long-wavelength signals removed. Positive values indicate apparent motion towards the platform."
+locator = "printed p19 (PDF p20), Table 4-2, row short_wavelength_displacement"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.recommended_mask_semantics]
+status = "VERIFIED"
+value = "recommended_mask: uint8 2D unitless; suggested mask to remove low quality pixels, where 0 indicates a bad pixel, 1 is a good pixel"
+quote = "recommended_mask uint8 2D unitless Suggested mask to remove low quality pixels, where 0 indicates a bad pixel, 1 is a good pixel."
+locator = "printed p19 (PDF p20), Table 4-2, row recommended_mask"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.connected_component_labels_dataset]
+status = "VERIFIED"
+value = "connected_component_labels: uint16 2D unitless; connected component labels of the unwrapped phase"
+quote = "connected_component_labels Type Shape Units uint16 2D unitless Connected component labels of the unwrapped phase"
+locator = "printed p19 (PDF p20), Table 4-2, row connected_component_labels"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "The quote includes the table header words Type Shape Units that precede the first row."
+
+[opera_disp_s1_spec.temporal_coherence_dataset]
+status = "VERIFIED"
+value = "temporal_coherence: float32 2D unitless; temporal coherence of phase inversion"
+quote = "temporal_coherence float32 2D unitless Temporal coherence of phase inversion"
+locator = "printed p20 (PDF p21), Table 4-2, row temporal_coherence"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Replaces the earlier key quality_layers, whose value listed layers the quote did not cover; the other layers are separate entries."
+
+[opera_disp_s1_spec.estimated_phase_quality_dataset]
+status = "VERIFIED"
+value = "estimated_phase_quality: float32 2D unitless; sliding window estimate of multi-looked phase noise"
+quote = "estimated_phase_quality float32 2D unitless Sliding window estimate of multi-looked phase noise"
+locator = "printed p19 (PDF p20), Table 4-2, row estimated_phase_quality"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.persistent_scatterer_mask_dataset]
+status = "VERIFIED"
+value = "persistent_scatterer_mask: uint8 2D unitless; mask of persistent scatterers downsampled to the multilooked output grid"
+quote = "persistent_scatterer_mask uint8 2D unitless Mask of persistent scatterers downsampled to the multilooked output grid"
+locator = "printed p19 (PDF p20), Table 4-2, row persistent_scatterer_mask"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.shp_counts_dataset]
+status = "VERIFIED"
+value = "shp_counts: int16 2D unitless; number of statistically homogeneous pixels (SHPs) used at each output pixel during multilooking"
+quote = "shp_counts int16 2D unitless Number of statistically homogeneous pixels (SHPs) used at each output pixel during multilooking"
+locator = "printed p20 (PDF p21), Table 4-2, row shp_counts"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.timeseries_inversion_residuals_dataset]
+status = "VERIFIED"
+value = "timeseries_inversion_residuals: float32 2D radians; sum of residuals of the timeseries inversion for this secondary date"
+quote = "timeseries_inversion_residuals float32 2D radians Sum of residuals of the timeseries inversion for this secondary date."
+locator = "printed p20 (PDF p21), Table 4-2, row timeseries_inversion_residuals"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.water_mask_dataset]
+status = "VERIFIED"
+value = "uint8 2D unitless; binary mask created to ignore water during processing"
+quote = "uint8 2D unitless Binary mask created to ignore water during processing."
+locator = "printed p20 (PDF p21), Table 4-2, row water_mask"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "The row label water_mask is on the previous page; the quote begins at the dtype cell. No statement of which value means water appears in this row."
+
+[opera_disp_s1_spec.time_dataset_units]
+status = "VERIFIED"
+value = "time: float64 1D seconds; time corresponding to beginning of secondary acquisition"
+quote = "time float64 1D seconds Time corresponding to beginning of secondary acquisition"
+locator = "printed p20 (PDF p21), Table 4-2, row time"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Units column says only seconds; the origin is not stated (see time_origin_not_stated)."
+
+[opera_disp_s1_spec.reference_time_dataset_description]
+status = "VERIFIED"
+value = "reference_time: float64 1D seconds; time corresponding to beginning of reference acquisition"
+quote = "reference_time float64 1D seconds Time corresponding to beginning of reference acquisition"
+locator = "printed p19 (PDF p20), Table 4-2, row reference_time"
+pdf_pages = [20]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Units column says only seconds; the origin is not stated (see time_origin_not_stated)."
+
+[opera_disp_s1_spec.coordinate_variables_xy]
+status = "VERIFIED"
+value = "x: float64 1D meters, x coordinate of projection; y: float64 1D meters, y coordinate of projection"
+quote = "x float64 1D meters x coordinate of projection y float64 1D meters y coordinate of projection"
+locator = "printed p20 (PDF p21), Table 4-2, rows x and y"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.pixel_coordinate_convention]
+status = "VERIFIED"
+value = "pixel is area convention; northing and easting coordinates Y and X, with (0,0) denoting the upper-left corner of the image, and increasing X to the east, increasing Y to the south; the coordinates refer to the center of the pixel following CF-conventions"
+quote = "OPERA DISP-S1 products use a “pixel is area” convention. The “pixel is area” convention, which is the default, uses northing and easting coordinates Y and X, with (0,0) denoting the upper-left corner of the image, and increasing X to the east, increasing Y to the south. The first pixel value fills the grid cell with the top-left position (0,0) and bottom-right position (1,1). The coordinates included in the product refer to the center of the pixel following CF-conventions."
+locator = "printed p12 (PDF p13), Section 2.2"
+pdf_pages = [13]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.crs_variable]
+status = "VERIFIED"
+value = "spatial_ref: int64 scalar unitless; dummy variable with geo-referencing metadata in attributes"
+quote = "spatial_ref int64 scalar unitless Dummy variable with geo-referencing metadata in attributes"
+locator = "printed p20 (PDF p21), Table 4-2, row spatial_ref"
+pdf_pages = [21]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Attribute names are not stated (see crs_attributes_not_stated)."
+
+[opera_disp_s1_spec.reference_point_dataset]
+status = "VERIFIED"
+value = "dummy dataset containing attributes with the locations where the reference phase was taken"
+quote = "Dummy dataset containing attributes with the locations where the reference phase was taken."
+locator = "printed p21 (PDF p22), Section 4.3 (corrections group)"
+pdf_pages = [22]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "The dataset is reference_point, int64 scalar unitless, in the corrections group; its row label sits on the previous page so the quote starts at the description."
+
+[opera_disp_s1_spec.product_version_attribute]
+status = "VERIFIED"
+value = "product_version: scalar string, version of the product"
+quote = "product_version string scalar Version of the product"
+locator = "printed p23 (PDF p24), Section 4.4 (identification group)"
+pdf_pages = [24]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Located in the identification group of the product."
+
+[opera_disp_s1_spec.reference_epoch_metadata]
+status = "VERIFIED"
+value = "reference_datetime: string scalar; UTC datetime of the acquisition sensing start of the reference epoch to which the unwrapped phase is referenced"
+quote = "reference_datetime string scalar UTC datetime of the acquisition sensing start of the reference epoch to which the unwrapped phase is referenced."
+locator = "printed p23 (PDF p24), Section 4.4 (identification group)"
+pdf_pages = [24]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "Located in the identification group of the product."
+
+[opera_disp_s1_spec.file_naming_convention]
+status = "VERIFIED"
+value = "SecondaryDateTime: the acquisition sensing start date and time of the input satellite imagery for the first burst in the frame of this secondary product in the format YYYYMMDDTHHMMSSZ"
+quote = "SecondaryDateTime: The acquisition sensing start date and time of the input satellite imagery for the first burst in the frame of this secondary product in the format YYYYMMDDTHHMMSSZ"
+locator = "printed p17 (PDF p18), Section 3.3"
+pdf_pages = [18]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "One secondary datetime per file. The template prefix is OPERA_L3_DISP-S1_... in the template and OPERA_DISP-S1_... in the example (internal inconsistency; hyphen lost in text extraction); the sample file on p30 is named ..._v1.1_... inside a v1.0.0 document."
+
+[opera_disp_s1_spec.nodata_pixel_count_metadata]
+status = "VERIFIED"
+value = "nodata_pixel_count: int64 scalar unitless; number of nodata pixels"
+quote = "nodata_pixel_count int64 scalar unitless Number of nodata pixels"
+locator = "printed p22 (PDF p23), Section 4.4 (metadata group)"
+pdf_pages = [23]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+notes = "No fill value for the displacement layer is stated (see fill_value_not_stated)."
+
+[opera_disp_s1_spec.static_layers_pointer]
+status = "VERIFIED"
+value = "static_layers_data_access: string scalar; URL of the static layers product associated with this Displacement product; this includes the radar unit look vector"
+quote = "static_layers_data_access string scalar URL of the static layers product associated with this Displacement product. This includes the radar unit look vector"
+locator = "printed p25 (PDF p26), Section 4.4 (identification group)"
+pdf_pages = [26]
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.time_origin_not_stated]
+status = "NOT_STATED"
+notes = "The units column of /time and /reference_time says only 'seconds'. No 'seconds since <epoch>' string, calendar or time-origin attribute appears anywhere in the 34 pages (searched 'since', 'epoch', 'origin', 'calendar'; the only 'reference_epoch' string concerns orbit state vectors in the metadata appendix; read Tables 4-2 and 4-3 and Sections 3.1 to 4.4). Whether /reference_time equals one of the /time values is also not stated."
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.fill_value_not_stated]
+status = "NOT_STATED"
+notes = "No _FillValue, NaN or fill-value convention is stated for /displacement or any other layer (searched '_FillValue', 'fill', 'nodata', 'NaN' over all 34 pages; only /metadata/nodata_pixel_count 'Number of nodata pixels' and the recommended_mask appear). Table 4-2 gives dtype and units only; no scale_factor or add_offset is stated."
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.crs_attributes_not_stated]
+status = "NOT_STATED"
+notes = "The attributes of /spatial_ref are not listed: no crs_wkt, GeoTransform, spatial_ref or EPSG attribute names (searched 'crs_wkt', 'GeoTransform', 'EPSG', 'projection'; EPSG occurs only in the acronym list, UTM only in descriptive text, Sections 2.2 and 4.1). The grid is described as UTM with 30 m spacing, but how the CRS and geotransform are stored in the file is not stated."
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.epochs_per_file_not_stated]
+status = "NOT_STATED"
+notes = "The number of epochs along the time dimension of one file is not stated. The text and the file name template imply one secondary datetime per file (Section 3.3) and the reference epoch may change (Section 2.3, p13), but no statement fixes the length of /time (read Sections 2.3, 3.3 and Table 4-2)."
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_spec.supported_product_versions_not_stated]
+status = "NOT_STATED"
+notes = "No list of supported product versions is given. The PSD itself is v1.0.0 (change log p5 lists Preliminary, v0.2, v0.3, v0.3.1, v0.4.0, v1.0.0), the template says ProductVersion is v plus major.minor, the example file name uses v1.0, and the sample file on p30 uses v1.1 inside this v1.0.0 document. No v1.1 specification document was found (https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/ and the _v1.1.pdf URL guess returned 403)."
+source = "OPERA Level-3 Surface Displacement from Sentinel-1 A/B Product Specification (DISP-S1 PSD), JPL D-108772"
+document_version = "JPL D-108772 v1.0.0 Rev - Preliminary, 2025-02-28"
+read_date = "2026-12-11"
+
+[opera_disp_s1_static_spec.container_format]
+status = "VERIFIED"
+value = "cloud-optimized GeoTIFF files (COGs) containing the layers line of sight east, north, vertical unit vectors, the digital elevation model (DEM), and the layover shadow mask"
+quote = "The DISP-S1-STATIC product is distributed as cloud-optimized GeoTIFF files (COGs) containing the layers line of sight east, north, vertical unit vectors, the digital elevation model (DEM), and the layover shadow mask."
+locator = "printed p11 (PDF p11), Section 3"
+pdf_pages = [11]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+
+[opera_disp_s1_static_spec.compression_and_los_precision]
+status = "VERIFIED"
+value = "each GeoTIFF file is compressed using the DEFLATE algorithm, and the line-of-sight unit vectors have been rounded to use only 16 bits of the Float32 data"
+quote = "To save storage space, each GeoTIFF file is compressed using the DEFLATE algorithm, and the line-of-sight unit vectors have been rounded to use only 16 bits of the Float32 data."
+locator = "printed p12 (PDF p12), Section 4"
+pdf_pages = [12]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+
+[opera_disp_s1_static_spec.file_naming_convention]
+status = "VERIFIED"
+value = "OPERA_L3_DISP-S1-STATIC_[FrameID]_[ValidityStartDate]_[Sensor]_[ProductVersion]_[LayerName].tif"
+quote = "OPERA_L3_DISP-S1-STATIC_ [FrameID]_[ValidityStartDate]_[Sensor]_[ProductVersion]_[LayerName].tif"
+locator = "printed p11 (PDF p11), Section 3.1"
+pdf_pages = [11]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "The PSD text has a stray space after the last underscore of the prefix; the value omits it. Layer names in the examples: line_of_sight_enu, dem, layover_shadow_mask."
+
+[opera_disp_s1_static_spec.los_enu_band_order]
+status = "VERIFIED"
+value = "the line of sight (LOS) unit vector is a 3-band raster containing the east, north, and vertical component of the unit vector; the vertical component is in band 3"
+quote = "The line of sight (LOS) unit vector is a 3-band raster containing the east, north, and vertical component of the unit vector. The convention is that the vector points from the ground pixel to the satellite (i.e. the vertical component in band 3 is positive)."
+locator = "printed p12 (PDF p12), Section 4.1.1"
+pdf_pages = [12]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "Only band 3 is named explicitly; bands 1 and 2 follow the listing order east, north."
+
+[opera_disp_s1_static_spec.los_convention]
+status = "VERIFIED"
+value = "the vector points from the ground pixel to the satellite; the vertical component in band 3 is positive"
+quote = "The convention is that the vector points from the ground pixel to the satellite (i.e. the vertical component in band 3 is positive)."
+locator = "printed p12 (PDF p12), Section 4.1.1"
+pdf_pages = [12]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+
+[opera_disp_s1_static_spec.layover_shadow_classes]
+status = "VERIFIED"
+value = "Class 1: valid sample affected by shadow; Class 2: valid sample affected by layover; Class 3: valid sample affected by layover and shadow; Class 255: invalid sample (fill value)"
+quote = "Class 1: Valid sample affected by shadow - Class 2 - Valid sample affected by layover - Class 3: Valid sample affected by layover and shadow - Class 255: Invalid sample (fill value)"
+locator = "printed p13 (PDF p13), Section 4.1.3"
+pdf_pages = [13]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "Class 0 is on p12 (see layover_shadow_mask_dtype_class0). The quote omits the invisible zero-width space characters that follow the bullet dashes in the PDF text."
+
+[opera_disp_s1_static_spec.layover_shadow_mask_dtype_class0]
+status = "VERIFIED"
+value = "the mask layer contains 5 classes represented by an unsigned byte data type; Class 0: valid sample not affected by layover or shadow"
+quote = "The mask layer contains 5 classes represented by an unsigned byte data type: - Class 0: Valid sample not affected by layover or shadow"
+locator = "printed p12 (PDF p12), Section 4.1.3"
+pdf_pages = [12]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "The quote omits the invisible zero-width space after the bullet dash."
+
+[opera_disp_s1_static_spec.dem_source]
+status = "VERIFIED"
+value = "the DEM raster is the OPERA DEM v1.1, derived from the Copernicus DEM, resampled to the same UTM grid as the DISP-S1 product"
+quote = "The DEM raster is the OPERA DEM v1.1, derived from the Copernicus DEM, resampled to the same UTM grid as the DISP-S1 product."
+locator = "printed p12 (PDF p12), Section 4.1.2"
+pdf_pages = [12]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "DEM dtype and vertical units are not stated (see per_layer_dtype_units_nodata_not_stated)."
+
+[opera_disp_s1_static_spec.grid_convention]
+status = "VERIFIED"
+value = "uniformly spaced, north-south, and west-east aligned UTM/WGS84 grid with a 30 meter pixel spacing"
+quote = "DISP-S1-STATIC products are distributed onto a uniformly spaced, north-south, and west-east aligned UTM/WGS84 grid with a 30 meter pixel spacing."
+locator = "printed p11 (PDF p11), Section 3.2"
+pdf_pages = [11]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "Table 4-3 also lists AREA_OR_POINT as Area (p15)."
+
+[opera_disp_s1_static_spec.version_attributes]
+status = "VERIFIED"
+value = "the attribute PRODUCT_VERSION informs the version of the DISP-S1-STATIC product (structure and metadata), whereas the attribute SOFTWARE_VERSION describes the version of the software that generated the DISP-S1-STATIC product"
+quote = "The attribute PRODUCT_VERSION informs the version of the DISP-S1-STATIC product (structure and metadata), whereas the attribute SOFTWARE_VERSION describes the version of the software that generated the DISP-S1-STATIC product."
+locator = "printed p13 (PDF p13), Section 4.2.1"
+pdf_pages = [13]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "The attributes are GeoTIFF metadata tags (Section 4.2)."
+
+[opera_disp_s1_static_spec.product_type_attribute]
+status = "VERIFIED"
+value = "PRODUCT_TYPE: the product type DISP-S1-STATIC"
+quote = "PRODUCT_TYPE The product type: “DISP-S1-STATIC”"
+locator = "printed p13 (PDF p13), Table 4-1"
+pdf_pages = [13]
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+notes = "The attribute is a GeoTIFF metadata tag (Table 4-1)."
+
+[opera_disp_s1_static_spec.per_layer_dtype_units_nodata_not_stated]
+status = "NOT_STATED"
+notes = "No per-layer table of dtype, units or nodata exists: Section 5 'detailed description of the individual fields' promised in Section 1.2 is absent (the document ends at Appendix B; PDF p16 is blank). Only stated: line-of-sight unit vectors rounded to 16 bits of Float32 (Section 4), layover_shadow_mask is unsigned byte with 255 the fill value, DEM dtype, vertical units and nodata value are not stated, LOS units and nodata are not stated. Pages checked: all 19."
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"
+
+[opera_disp_s1_static_spec.crs_tag_storage_not_stated]
+status = "NOT_STATED"
+notes = "How the CRS and geotransform are stored in the GeoTIFFs is not stated (searched 'crs', 'GeoTransform', 'EPSG', 'projection' over all 19 pages). Appendix A (p17) says each layer includes information indicating the projection and lists EPSG ranges 32601-32660 and 32701-32760 only; BOUNDING_BOX_EPSG_CODE is a metadata tag (Table 4-1) naming the bounding-box CRS, not the raster CRS."
+source = "OPERA Level-3 Surface Displacement Static Layers from Sentinel-1 (DISP-S1-STATIC) Product Specification, JPL D-108762"
+document_version = "JPL D-108762 v1.0.0 Rev A, 2025-03-20"
+read_date = "2026-12-11"

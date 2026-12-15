@@ -1,0 +1,56 @@
+{
+ "phase": "01",
+ "sha": "1ac71b9eed4246d8ecc36f49b9b2f70d54f12d29",
+ "time": "2026-12-02T21:55:48.035417+00:00",
+ "results": [
+  {
+   "id": "P01-C01",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/verification/geometry/test_los.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".................................................................        [100%]\n65 passed in 311.94s (0:05:11)"
+  },
+  {
+   "id": "P01-C02",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/invariants/test_generated_invariants.py -k los_unit_norm or los_sign_roundtrip or projection_linearity",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".........                                                                [100%]\n9 passed, 26 deselected in 179.20s (0:02:59)"
+  },
+  {
+   "id": "P01-C03",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/unit/obs",
+   "returncode": 0,
+   "passed": true,
+   "tail": "........................................................................ [ 35%]\n........................................................................ [ 71%]\n..........................................................               [100%]\n202 passed in 1110.19s (0:18:30)"
+  },
+  {
+   "id": "P01-C04",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/invariants/test_generated_invariants.py -k provenance",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".......................                                                  [100%]\n23 passed, 12 deselected in 139.89s (0:02:19)"
+  },
+  {
+   "id": "P01-C05",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/invariants/test_generated_invariants.py -k reference_invariance",
+   "returncode": 0,
+   "passed": true,
+   "tail": "..                                                                       [100%]\n2 passed, 33 deselected in 42.13s"
+  },
+  {
+   "id": "P01-C06",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/unit/obs/test_downsample.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": ".......................................                                  [100%]\n39 passed in 30.06s"
+  },
+  {
+   "id": "P01-C07",
+   "cmd": "uv run pytest -q -p no:cacheprovider tests/unit/geometry/test_grid_crs.py",
+   "returncode": 0,
+   "passed": true,
+   "tail": "...............................................................          [100%]\n63 passed in 1287.54s (0:21:27)"
+  }
+ ]
+}
